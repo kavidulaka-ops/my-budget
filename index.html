@@ -1,10 +1,108 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="වියදම්" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>වියදම් සටහන</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 20px 16px 32px;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      user-select: none;
+    }
+    .grid {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(15, 23, 42, 0.09);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .reset-btn {
+      background: #f1f5f9;
+      color: #64748b;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
     .reset-btn:hover {
       background: #fee2e2;
       color: #dc2626;
     }
-
-    /* Period Pill Toggle on Card */
     .period-switch {
       display: inline-flex;
       background: #f1f5f9;
@@ -30,9 +128,122 @@
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
     }
-
-    /* Circular Progress & Stats Layout */
-<!-- ... existing code ... -->
+    .circle-section {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid #f1f5f9;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 88px;
+      height: 88px;
+    }
+    .ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 8;
+    }
+    .ring-progress {
+      fill: none;
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .ring-pct {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .ring-sub {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .stats {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .stat-val {
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+    }
+    .stat-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 2px 0;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    button.btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button.btn:active {
+      transform: scale(0.97);
+    }
+    button.btn.secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    button.btn.primary {
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.15);
+    }
+    .panel {
+      display: none;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      animation: fadeIn 0.2s ease;
+    }
     .panel.open {
       display: flex;
       flex-direction: column;
@@ -68,7 +279,54 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
     @keyframes fadeIn {
-<!-- ... existing code ... -->
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus {
+      border-color: #0f172a;
+    }
+    .save-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cancel-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid" id="app"></div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "food", name: "කෑම", icon: "🍽️", color: "#f97316", softBg: "#fff7ed", actionLabel: "+ වියදම" },
+      { id: "boarding", name: "බෝඩිමට", icon: "🏠", color: "#3b82f6", softBg: "#eff6ff", actionLabel: "+ වියදම" },
+      { id: "extra", name: "අමතර වියදම්", icon: "🛍️", color: "#8b5cf6", softBg: "#f5f3ff", actionLabel: "+ වියදම" },
+      { id: "savings", name: "ඉතුරුම්", icon: "💰", color: "#10b981", softBg: "#ecfdf5", actionLabel: "+ ඉතුරුම්" }
+    ];
+
     const STORAGE_KEY = "simple_4_budget_pwa_v2";
     const RADIUS = 36;
     const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -78,26 +336,16 @@
     }
 
     function normalizeCategoryState(rawCat) {
-      // Backward compatibility if single-level { assigned, spent } existed previously
       if (rawCat && typeof rawCat.monthly === "object" && typeof rawCat.weekly === "object") {
         return {
           activePeriod: rawCat.activePeriod === "weekly" ? "weekly" : "monthly",
-          monthly: {
-            assigned: Number(rawCat.monthly.assigned) || 0,
-            spent: Number(rawCat.monthly.spent) || 0
-          },
-          weekly: {
-            assigned: Number(rawCat.weekly.assigned) || 0,
-            spent: Number(rawCat.weekly.spent) || 0
-          }
+          monthly: { assigned: Number(rawCat.monthly.assigned) || 0, spent: Number(rawCat.monthly.spent) || 0 },
+          weekly: { assigned: Number(rawCat.weekly.assigned) || 0, spent: Number(rawCat.weekly.spent) || 0 }
         };
       }
       return {
         activePeriod: "monthly",
-        monthly: {
-          assigned: Number(rawCat?.assigned) || 0,
-          spent: Number(rawCat?.spent) || 0
-        },
+        monthly: { assigned: Number(rawCat?.assigned) || 0, spent: Number(rawCat?.spent) || 0 },
         weekly: createEmptyPeriod()
       };
     }
@@ -116,11 +364,7 @@
       } catch (e) {}
       const init = {};
       CATEGORIES.forEach(c => {
-        init[c.id] = {
-          activePeriod: "monthly",
-          monthly: createEmptyPeriod(),
-          weekly: createEmptyPeriod()
-        };
+        init[c.id] = { activePeriod: "monthly", monthly: createEmptyPeriod(), weekly: createEmptyPeriod() };
       });
       return init;
     }
@@ -163,30 +407,16 @@
                 <div class="icon-badge" style="background:${cat.softBg}; color:${cat.color}">
                   ${cat.icon}
                 </div>
-                <div>
-                  <div class="title">${cat.name}</div>
-                </div>
+                <div class="title">${cat.name}</div>
               </div>
-              <button class="reset-btn" onclick="resetCat('${cat.id}')" title="${periodLabel} වියදම් බින්දුවට සකසන්න">
+              <button class="reset-btn" onclick="resetCat('${cat.id}')" title="වියදම් බින්දුවට සකසන්න">
                 ↺ Reset (${periodLabel})
               </button>
             </div>
 
-            <div class="period-switch" role="group" aria-label="කාල සීමාව තෝරන්න">
-              <button
-                type="button"
-                class="period-pill ${period === 'monthly' ? 'active' : ''}"
-                onclick="setCardPeriod('${cat.id}', 'monthly')"
-              >
-                මාසෙට
-              </button>
-              <button
-                type="button"
-                class="period-pill ${period === 'weekly' ? 'active' : ''}"
-                onclick="setCardPeriod('${cat.id}', 'weekly')"
-              >
-                සතියකට
-              </button>
+            <div class="period-switch" role="group" aria-label="කාල සීමාව">
+              <button class="period-pill ${period === 'monthly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'monthly')">මාසෙට</button>
+              <button class="period-pill ${period === 'weekly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'weekly')">සතියකට</button>
             </div>
 
             <div class="circle-section" style="margin-top: 12px;">
@@ -257,7 +487,6 @@
         p.classList.remove('open');
         p.innerHTML = '';
       });
-
       const catState = state[id];
       let selectedPeriod = catState.activePeriod || "monthly";
       const panel = document.getElementById(`panel-${id}`);
@@ -272,31 +501,11 @@
 
         panel.innerHTML = `
           <div class="period-selector">
-            <button
-              type="button"
-              id="opt-monthly-${id}"
-              class="period-option-btn ${selectedPeriod === 'monthly' ? 'selected' : ''}"
-            >
-              මාසෙට (Monthly)
-            </button>
-            <button
-              type="button"
-              id="opt-weekly-${id}"
-              class="period-option-btn ${selectedPeriod === 'weekly' ? 'selected' : ''}"
-            >
-              සතියකට (Weekly)
-            </button>
+            <button type="button" class="period-option-btn ${selectedPeriod === 'monthly' ? 'selected' : ''}" id="opt-monthly-${id}">මාසෙට (Monthly)</button>
+            <button type="button" class="period-option-btn ${selectedPeriod === 'weekly' ? 'selected' : ''}" id="opt-weekly-${id}">සතියකට (Weekly)</button>
           </div>
           <div class="panel-row">
-            <input
-              type="number"
-              step="any"
-              min="0"
-              inputmode="decimal"
-              id="input-${id}"
-              value="${initialValue}"
-              placeholder="${placeholderText}"
-            />
+            <input type="number" step="any" min="0" inputmode="decimal" id="input-${id}" value="${initialValue}" placeholder="${placeholderText}" />
             <button type="button" class="save-btn" id="save-${id}">OK</button>
             <button type="button" class="cancel-btn" id="cancel-${id}">✕</button>
           </div>
@@ -308,19 +517,8 @@
         const saveBtn = document.getElementById(`save-${id}`);
         const cancelBtn = document.getElementById(`cancel-${id}`);
 
-        optMonthly.onclick = () => {
-          selectedPeriod = "monthly";
-          catState.activePeriod = "monthly";
-          saveState();
-          renderPanelContent();
-        };
-
-        optWeekly.onclick = () => {
-          selectedPeriod = "weekly";
-          catState.activePeriod = "weekly";
-          saveState();
-          renderPanelContent();
-        };
+        optMonthly.onclick = () => { selectedPeriod = "monthly"; catState.activePeriod = "monthly"; saveState(); renderPanelContent(); };
+        optWeekly.onclick = () => { selectedPeriod = "weekly"; catState.activePeriod = "weekly"; saveState(); renderPanelContent(); };
 
         const submit = () => {
           const val = parseFloat(input.value);
@@ -366,4 +564,10 @@
     render();
 
     if ("serviceWorker" in navigator) {
-<!-- ... existing code ... -->
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
