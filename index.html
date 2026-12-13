@@ -15,26 +15,125 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* Theme variables for smooth Light / Dark mode switching */
     :root {
-      --bg: #f1f5f9;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
       --card-bg: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-pill: #f1f5f9;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
+      --border-dashed: #cbd5e1;
+      --ring-track: #e2e8f0;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 14px 30px -5px rgba(15, 23, 42, 0.1);
+      --accent-dark: #0f172a;
+      --accent-text-on-dark: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.92);
     }
+
+    body.dark {
+      --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+      --card-bg: #1e293b;
+      --surface-subtle: #0f172a;
+      --surface-pill: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-dashed: #475569;
+      --ring-track: #334155;
+      --shadow-card: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 16px 34px -6px rgba(0, 0, 0, 0.6);
+      --accent-dark: #e2e8f0;
+      --accent-text-on-dark: #0f172a;
+      --nav-bg: rgba(15, 23, 42, 0.92);
+    }
+
     * {
       box-sizing: border-box;
       font-family: 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
     body {
       margin: 0;
-      padding: 20px 16px 32px;
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      padding: 16px 16px 96px;
+      background: var(--bg-gradient);
       min-height: 100vh;
       color: var(--text-main);
       user-select: none;
+      transition: background 0.25s ease, color 0.25s ease;
     }
+
+    /* Top Header with Light / Dark Mode Toggle */
+    .top-bar {
+      max-width: 780px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      padding: 12px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-dark);
+      color: var(--accent-text-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-pill);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Categories Grid (Tab 1) */
     .grid {
       max-width: 780px;
       margin: 0 auto;
@@ -42,9 +141,11 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
+
     @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr; }
     }
+
     .card {
       background: var(--card-bg);
       border-radius: 24px;
@@ -53,24 +154,29 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, border-color 0.25s ease;
     }
+
     .card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px -5px rgba(15, 23, 42, 0.09);
+      box-shadow: var(--shadow-hover);
     }
+
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
+
     .title-group {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .icon-badge {
       width: 40px;
       height: 40px;
@@ -79,43 +185,50 @@
       align-items: center;
       justify-content: center;
       font-size: 1.25rem;
+      flex-shrink: 0;
     }
+
     .title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text-main);
     }
+
     .reset-btn {
-      background: #f1f5f9;
-      color: #64748b;
+      background: var(--surface-pill);
+      color: var(--text-muted);
       border: none;
       border-radius: 10px;
       padding: 6px 10px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 4px;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
+
     .reset-btn:hover {
       background: #fee2e2;
       color: #dc2626;
     }
+
     .period-switch {
       display: inline-flex;
-      background: #f1f5f9;
+      background: var(--surface-pill);
       padding: 3px;
       border-radius: 10px;
       gap: 2px;
       margin-top: 10px;
       align-self: flex-start;
     }
+
     .period-pill {
       border: none;
       background: transparent;
-      color: #64748b;
+      color: var(--text-muted);
       font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 10px;
@@ -123,42 +236,50 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .period-pill.active {
-      background: #0f172a;
-      color: #ffffff;
+      background: var(--accent-dark);
+      color: var(--accent-text-on-dark);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
     }
+
     .circle-section {
       display: flex;
       align-items: center;
-      gap: 18px;
-      background: #f8fafc;
+      gap: 16px;
+      background: var(--surface-subtle);
       padding: 14px;
       border-radius: 18px;
-      border: 1px solid #f1f5f9;
+      border: 1px solid var(--border);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
+
     .ring-wrap {
       position: relative;
-      width: 88px;
-      height: 88px;
+      width: 86px;
+      height: 86px;
       flex-shrink: 0;
     }
+
     .ring-wrap svg {
       transform: rotate(-90deg);
-      width: 88px;
-      height: 88px;
+      width: 86px;
+      height: 86px;
     }
+
     .ring-bg {
       fill: none;
-      stroke: #e2e8f0;
+      stroke: var(--ring-track);
       stroke-width: 8;
     }
+
     .ring-progress {
       fill: none;
       stroke-width: 8;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
     }
+
     .ring-center {
       position: absolute;
       inset: 0;
@@ -168,104 +289,202 @@
       justify-content: center;
       text-align: center;
     }
+
     .ring-pct {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       line-height: 1.1;
     }
+
     .ring-sub {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--text-muted);
       font-weight: 600;
     }
+
     .stats {
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
+      min-width: 0;
     }
+
     .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
+
     .stat-label {
       color: var(--text-muted);
       font-weight: 500;
     }
+
     .stat-val {
       font-weight: 700;
       color: var(--text-main);
       text-align: right;
     }
+
     .stat-divider {
       height: 1px;
-      background: #e2e8f0;
+      background: var(--border);
       margin: 2px 0;
     }
+
+    /* Extra Expenses Note History (Only for 'extra' category) */
+    .extra-log-box {
+      margin-top: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .extra-log-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .extra-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .extra-log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .extra-log-note {
+      font-weight: 600;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .extra-log-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .extra-log-amt {
+      font-weight: 700;
+      color: #8b5cf6;
+    }
+
+    .del-item-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 2px 4px;
+      border-radius: 6px;
+    }
+
+    .del-item-btn:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .extra-empty {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px 0;
+    }
+
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+
     button.btn {
       padding: 11px 12px;
       border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
       color: var(--text-main);
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       transition: all 0.15s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
+
     button.btn:active {
       transform: scale(0.97);
     }
+
     button.btn.secondary:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
+      background: var(--surface-subtle);
     }
+
     button.btn.primary {
       color: #ffffff;
       border: none;
-      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.2);
     }
+
     .panel {
       display: none;
       margin-top: 10px;
       padding-top: 12px;
-      border-top: 1px dashed #cbd5e1;
+      border-top: 1px dashed var(--border-dashed);
       animation: fadeIn 0.2s ease;
     }
+
     .panel.open {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
+
     .panel-row {
       display: flex;
       gap: 8px;
       width: 100%;
     }
+
     .period-selector {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: #f1f5f9;
+      background: var(--surface-pill);
       padding: 4px;
       border-radius: 10px;
     }
+
     .period-option-btn {
       border: none;
       background: transparent;
-      color: #475569;
+      color: var(--text-muted);
       font-size: 0.8rem;
       font-weight: 700;
       padding: 7px 10px;
@@ -273,79 +492,299 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .period-option-btn.selected {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      background: var(--card-bg);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
     input {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-main);
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, background 0.25s;
     }
+
     input:focus {
-      border-color: #0f172a;
+      border-color: var(--text-main);
     }
+
     .save-btn {
       padding: 10px 16px;
       border-radius: 10px;
       border: none;
-      background: #0f172a;
-      color: #fff;
+      background: var(--accent-dark);
+      color: var(--accent-text-on-dark);
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
+
     .cancel-btn {
       padding: 10px 12px;
       border-radius: 10px;
       border: none;
-      background: #f1f5f9;
-      color: #475569;
+      background: var(--surface-pill);
+      color: var(--text-muted);
       font-weight: 700;
       cursor: pointer;
+    }
+
+    /* Tab 2: Total Expense Summary & Chart View */
+    .summary-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .summary-wrap.active {
+      display: flex;
+    }
+
+    .summary-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .chart-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--ring-track);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    /* Bottom Navigation Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px 12px;
+      z-index: 50;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bottom-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--accent-dark);
+      color: var(--accent-text-on-dark);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
     }
   </style>
 </head>
 <body>
-  <div class="grid" id="app"></div>
+  <header class="top-bar">
+    <div class="brand-wrap">
+      <div class="brand-logo">රු</div>
+      <div>
+        <div class="brand-title">වියදම් සටහන</div>
+        <div class="brand-sub" id="headerSubtitle">කාණ්ඩ 4 • මාසික සහ සතිපතා</div>
+      </div>
+    </div>
+    <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Light / Dark Mode මාරු කරන්න">
+      <span id="themeIcon">🌙</span>
+      <span id="themeLabel">Dark Mode</span>
+    </button>
+  </header>
+
+  <!-- Tab 1: Categories Grid -->
+  <main class="grid" id="app"></main>
+
+  <!-- Tab 2: Total Expense Summary & Chart -->
+  <section class="summary-wrap" id="summaryView" aria-label="මුළු වියදම සහ ප්‍රස්ථාරය">
+    <div class="summary-card">
+      <div class="summary-top">
+        <div class="summary-heading">📊 මුළු වියදම් සාරාංශය</div>
+        <div class="period-switch" style="margin-top:0;">
+          <button type="button" class="period-pill" id="sumPeriodMonthly" onclick="setSummaryPeriod('monthly')">මාසෙට</button>
+          <button type="button" class="period-pill" id="sumPeriodWeekly" onclick="setSummaryPeriod('weekly')">සතියකට</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="summaryKpis"></div>
+
+      <div class="chart-box">
+        <div class="chart-title" id="chartTitle">කාණ්ඩ අනුව වියදම් / ඉතුරුම් ප්‍රස්ථාරය</div>
+        <div class="bar-list" id="summaryBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="ප්‍රධාන Tabs">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" id="tabCardsBtn" onclick="switchTab('cards')">
+        <span>🗂️</span>
+        <span>කාණ්ඩ</span>
+      </button>
+      <button type="button" class="nav-tab" id="tabSummaryBtn" onclick="switchTab('summary')">
+        <span>📈</span>
+        <span>මුළු වියදම</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     const CATEGORIES = [
-      { id: "food", name: "කෑම", icon: "🍽️", color: "#f97316", softBg: "#fff7ed", actionLabel: "+ වියදම" },
-      { id: "boarding", name: "බෝඩිමට", icon: "🏠", color: "#3b82f6", softBg: "#eff6ff", actionLabel: "+ වියදම" },
-      { id: "extra", name: "අමතර වියදම්", icon: "🛍️", color: "#8b5cf6", softBg: "#f5f3ff", actionLabel: "+ වියදම" },
-      { id: "savings", name: "ඉතුරුම්", icon: "💰", color: "#10b981", softBg: "#ecfdf5", actionLabel: "+ ඉතුරුම්" }
+      { id: "food", name: "කෑම", icon: "🍽️", color: "#f97316", softBg: "rgba(249, 115, 22, 0.14)", actionLabel: "+ වියදම" },
+      { id: "boarding", name: "බෝඩිමට", icon: "🏠", color: "#3b82f6", softBg: "rgba(59, 130, 246, 0.14)", actionLabel: "+ වියදම" },
+      { id: "extra", name: "අමතර වියදම්", icon: "🛍️", color: "#8b5cf6", softBg: "rgba(139, 92, 246, 0.14)", actionLabel: "+ වියදම" },
+      { id: "savings", name: "ඉතුරුම්", icon: "💰", color: "#10b981", softBg: "rgba(16, 185, 129, 0.14)", actionLabel: "+ ඉතුරුම්" }
     ];
 
-    const STORAGE_KEY = "simple_4_budget_pwa_v2";
+    const STORAGE_KEY = "simple_4_budget_pwa_v3";
+    const THEME_KEY = "wiyadam_theme_mode";
     const RADIUS = 36;
     const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
+    let activeTab = "cards";
+    let summaryPeriod = "monthly";
+
     function createEmptyPeriod() {
-      return { assigned: 0, spent: 0 };
+      return { assigned: 0, spent: 0, logs: [] };
     }
 
     function normalizeCategoryState(rawCat) {
+      const parsePeriod = (p) => ({
+        assigned: Number(p?.assigned) || 0,
+        spent: Number(p?.spent) || 0,
+        logs: Array.isArray(p?.logs) ? p.logs : []
+      });
+
       if (rawCat && typeof rawCat.monthly === "object" && typeof rawCat.weekly === "object") {
         return {
           activePeriod: rawCat.activePeriod === "weekly" ? "weekly" : "monthly",
-          monthly: { assigned: Number(rawCat.monthly.assigned) || 0, spent: Number(rawCat.monthly.spent) || 0 },
-          weekly: { assigned: Number(rawCat.weekly.assigned) || 0, spent: Number(rawCat.weekly.spent) || 0 }
+          monthly: parsePeriod(rawCat.monthly),
+          weekly: parsePeriod(rawCat.weekly)
         };
       }
       return {
         activePeriod: "monthly",
-        monthly: { assigned: Number(rawCat?.assigned) || 0, spent: Number(rawCat?.spent) || 0 },
+        monthly: {
+          assigned: Number(rawCat?.assigned) || 0,
+          spent: Number(rawCat?.spent) || 0,
+          logs: []
+        },
         weekly: createEmptyPeriod()
       };
     }
@@ -370,12 +809,190 @@
     }
 
     let state = loadState();
+
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const iconEl = document.getElementById("themeIcon");
+      const labelEl = document.getElementById("themeLabel");
+      if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
+      if (labelEl) labelEl.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+
+    window.toggleTheme = function() {
+      const nextMode = document.body.classList.contains("dark") ? "light" : "dark";
+      try { localStorage.setItem(THEME_KEY, nextMode); } catch (e) {}
+      applyTheme(nextMode);
+    };
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+          return;
+        }
+      } catch (e) {}
+      applyTheme("light");
+    }
+
     function fmt(n) {
       return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.switchTab = function(tabName) {
+      activeTab = tabName;
+      const cardsEl = document.getElementById("app");
+      const summaryEl = document.getElementById("summaryView");
+      const tabCardsBtn = document.getElementById("tabCardsBtn");
+      const tabSummaryBtn = document.getElementById("tabSummaryBtn");
+
+      if (tabName === "summary") {
+        cardsEl.style.display = "none";
+        summaryEl.classList.add("active");
+        tabCardsBtn.classList.remove("active");
+        tabSummaryBtn.classList.add("active");
+        renderSummary();
+      } else {
+        cardsEl.style.display = "";
+        summaryEl.classList.remove("active");
+        tabCardsBtn.classList.add("active");
+        tabSummaryBtn.classList.remove("active");
+        render();
+      }
+    };
+
+    window.setSummaryPeriod = function(period) {
+      summaryPeriod = period === "weekly" ? "weekly" : "monthly";
+      renderSummary();
+    };
+
+    function renderSummary() {
+      const monthlyBtn = document.getElementById("sumPeriodMonthly");
+      const weeklyBtn = document.getElementById("sumPeriodWeekly");
+      if (monthlyBtn && weeklyBtn) {
+        monthlyBtn.classList.toggle("active", summaryPeriod === "monthly");
+        weeklyBtn.classList.toggle("active", summaryPeriod === "weekly");
+      }
+
+      const periodLabel = summaryPeriod === "weekly" ? "සතියකට" : "මාසෙට";
+      const chartTitle = document.getElementById("chartTitle");
+      if (chartTitle) {
+        chartTitle.textContent = `${periodLabel} කාණ්ඩ අනුව වියදම් / ඉතුරුම් ප්‍රස්ථාරය`;
+      }
+
+      // Calculate totals across expense categories (food, boarding, extra) and all categories
+      let totalExpenseAssigned = 0;
+      let totalExpenseSpent = 0;
+      let totalSavingsSaved = 0;
+
+      const rows = CATEGORIES.map(cat => {
+        const pData = state[cat.id]?.[summaryPeriod] || createEmptyPeriod();
+        const assigned = Number(pData.assigned) || 0;
+        const spent = Number(pData.spent) || 0;
+        if (cat.id === "savings") {
+          totalSavingsSaved += spent;
+        } else {
+          totalExpenseAssigned += assigned;
+          totalExpenseSpent += spent;
+        }
+        return { cat, assigned, spent };
+      });
+
+      const totalRemaining = totalExpenseAssigned - totalExpenseSpent;
+
+      const kpisEl = document.getElementById("summaryKpis");
+      if (kpisEl) {
+        kpisEl.innerHTML = `
+          <div class="kpi-box">
+            <div class="kpi-label">මුළු වෙන් කළ වියදම (${periodLabel})</div>
+            <div class="kpi-val">Rs. ${fmt(totalExpenseAssigned)}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">මුළු වියදම (${periodLabel})</div>
+            <div class="kpi-val" style="color:#ef4444;">Rs. ${fmt(totalExpenseSpent)}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">මුළු ඉතිරිය / ඉතුරුම්</div>
+            <div class="kpi-val" style="color:${totalRemaining < 0 ? '#dc2626' : '#10b981'};">
+              Rs. ${fmt(totalRemaining)} <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">(ඉතුරුම්: Rs. ${fmt(totalSavingsSaved)})</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const maxVal = Math.max(
+        1,
+        ...rows.map(r => Math.max(r.assigned, r.spent))
+      );
+
+      const barsEl = document.getElementById("summaryBars");
+      if (barsEl) {
+        barsEl.innerHTML = rows.map(({ cat, assigned, spent }) => {
+          const widthPct = Math.min(100, Math.round((spent / maxVal) * 100));
+          const isOver = cat.id !== "savings" && assigned > 0 && spent > assigned;
+          const barColor = isOver ? "#ef4444" : cat.color;
+          const metricText = cat.id === "savings"
+            ? `ඉතිරි කළේ: Rs. ${fmt(spent)} / ඉලක්කය: Rs. ${fmt(assigned)}`
+            : `වියදම: Rs. ${fmt(spent)} / වෙන් කළේ: Rs. ${fmt(assigned)}`;
+
+          return `
+            <div>
+              <div class="bar-item-head">
+                <span>${cat.icon} ${cat.name}</span>
+                <span>${metricText}</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${widthPct}%; background:${barColor};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderExtraLogsHtml(catId, period, logs) {
+      if (catId !== "extra") return "";
+      const periodLogs = (logs || []).filter(item => item.period === period);
+      if (periodLogs.length === 0) {
+        return `
+          <div class="extra-log-box">
+            <div class="extra-log-title"><span>📝 අමතර වියදම් විස්තර</span></div>
+            <div class="extra-empty">තවම විස්තර සටහන් කර නැත</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="extra-log-box">
+          <div class="extra-log-title">
+            <span>📝 අමතර වියදම් විස්තර (${period === "weekly" ? "සතියකට" : "මාසෙට"})</span>
+            <span>${periodLogs.length}</span>
+          </div>
+          <div class="extra-log-list">
+            ${periodLogs.map(item => `
+              <div class="extra-log-item">
+                <span class="extra-log-note" title="${escapeHtml(item.note)}">${escapeHtml(item.note || "විස්තරයක් නැත")}</span>
+                <div class="extra-log-meta">
+                  <span class="extra-log-amt">Rs. ${fmt(item.amount)}</span>
+                  <button type="button" class="del-item-btn" onclick="deleteExtraLog('${item.id}')" title="මකන්න">✕</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
     }
 
     function render() {
@@ -397,6 +1014,8 @@
         const offset = CIRCUMFERENCE - (clampedPct / 100) * CIRCUMFERENCE;
         const ringColor = isOver && cat.id !== "savings" ? "#ef4444" : cat.color;
         const periodLabel = period === "weekly" ? "සතියකට" : "මාසෙට";
+
+        const extraLogsSection = renderExtraLogsHtml(cat.id, period, state.extra?.logs || catState.logs || []);
 
         const card = document.createElement("div");
         card.className = "card";
@@ -457,6 +1076,8 @@
                 </div>
               </div>
             </div>
+
+            ${extraLogsSection}
           </div>
 
           <div>
@@ -475,6 +1096,23 @@
       });
     }
 
+    window.deleteExtraLog = function(logId) {
+      const extraCat = state.extra;
+      if (!extraCat) return;
+      const allLogs = extraCat.logs || [];
+      const target = allLogs.find(l => l.id === logId);
+      if (!target) return;
+
+      extraCat.logs = allLogs.filter(l => l.id !== logId);
+      const p = target.period === "weekly" ? "weekly" : "monthly";
+      if (extraCat[p]) {
+        extraCat[p].spent = Math.max(0, (Number(extraCat[p].spent) || 0) - (Number(target.amount) || 0));
+      }
+      saveState();
+      render();
+      if (activeTab === "summary") renderSummary();
+    };
+
     window.setCardPeriod = function(id, period) {
       if (!state[id]) return;
       state[id].activePeriod = period === "weekly" ? "weekly" : "monthly";
@@ -492,6 +1130,8 @@
       const panel = document.getElementById(`panel-${id}`);
       panel.classList.add("open");
 
+      const isExtraExpense = id === "extra" && mode === "spend";
+
       const renderPanelContent = () => {
         const currentAssigned = Number(catState[selectedPeriod]?.assigned || 0);
         const placeholderText = mode === "assign"
@@ -504,6 +1144,9 @@
             <button type="button" class="period-option-btn ${selectedPeriod === 'monthly' ? 'selected' : ''}" id="opt-monthly-${id}">මාසෙට (Monthly)</button>
             <button type="button" class="period-option-btn ${selectedPeriod === 'weekly' ? 'selected' : ''}" id="opt-weekly-${id}">සතියකට (Weekly)</button>
           </div>
+          ${isExtraExpense ? `
+            <input type="text" id="note-${id}" placeholder="වියදම මොකක්ද? (උදා: බස් ගාස්තු, බෙහෙත්)" />
+          ` : ""}
           <div class="panel-row">
             <input type="number" step="any" min="0" inputmode="decimal" id="input-${id}" value="${initialValue}" placeholder="${placeholderText}" />
             <button type="button" class="save-btn" id="save-${id}">OK</button>
@@ -513,6 +1156,7 @@
 
         const optMonthly = document.getElementById(`opt-monthly-${id}`);
         const optWeekly = document.getElementById(`opt-weekly-${id}`);
+        const noteInput = isExtraExpense ? document.getElementById(`note-${id}`) : null;
         const input = document.getElementById(`input-${id}`);
         const saveBtn = document.getElementById(`save-${id}`);
         const cancelBtn = document.getElementById(`cancel-${id}`);
@@ -531,15 +1175,31 @@
             catState[selectedPeriod].assigned = val;
           } else {
             catState[selectedPeriod].spent = (Number(catState[selectedPeriod].spent) || 0) + val;
+            if (isExtraExpense && val > 0) {
+              const reasonText = (noteInput?.value || "").trim() || "අමතර වියදම";
+              if (!Array.isArray(catState.logs)) catState.logs = [];
+              catState.logs.unshift({
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                note: reasonText,
+                amount: val,
+                period: selectedPeriod
+              });
+            }
           }
           saveState();
           render();
+          if (activeTab === "summary") renderSummary();
         };
 
         saveBtn.onclick = submit;
         cancelBtn.onclick = () => closePanel(id);
         input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-        input.focus();
+        if (noteInput) {
+          noteInput.onkeydown = (e) => { if (e.key === "Enter") submit(); };
+          noteInput.focus();
+        } else {
+          input.focus();
+        }
       };
 
       renderPanelContent();
@@ -557,10 +1217,15 @@
       const period = state[id]?.activePeriod || "monthly";
       if (!state[id][period]) state[id][period] = createEmptyPeriod();
       state[id][period].spent = 0;
+      if (id === "extra" && Array.isArray(state.extra.logs)) {
+        state.extra.logs = state.extra.logs.filter(item => item.period !== period);
+      }
       saveState();
       render();
+      if (activeTab === "summary") renderSummary();
     };
 
+    initTheme();
     render();
 
     if ("serviceWorker" in navigator) {
