@@ -15,38 +15,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Theme variables for smooth Light / Dark mode switching */
     :root {
-      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --bg-grad: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
       --card-bg: #ffffff;
-      --surface-subtle: #f8fafc;
-      --surface-pill: #f1f5f9;
+      --soft-bg: #f8fafc;
+      --pill-bg: #f1f5f9;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --border-dashed: #cbd5e1;
-      --ring-track: #e2e8f0;
-      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
-      --shadow-hover: 0 14px 30px -5px rgba(15, 23, 42, 0.1);
-      --accent-dark: #0f172a;
-      --accent-text-on-dark: #ffffff;
+      --ring-bg: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
       --nav-bg: rgba(255, 255, 255, 0.92);
     }
 
     body.dark {
-      --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+      --bg-grad: linear-gradient(135deg, #090d16 0%, #111827 100%);
       --card-bg: #1e293b;
-      --surface-subtle: #0f172a;
-      --surface-pill: #334155;
+      --soft-bg: #0f172a;
+      --pill-bg: #334155;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: #334155;
-      --border-dashed: #475569;
-      --ring-track: #334155;
-      --shadow-card: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
-      --shadow-hover: 0 16px 34px -6px rgba(0, 0, 0, 0.6);
-      --accent-dark: #e2e8f0;
-      --accent-text-on-dark: #0f172a;
+      --ring-bg: #334155;
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
       --nav-bg: rgba(15, 23, 42, 0.92);
     }
 
@@ -58,88 +49,107 @@
 
     body {
       margin: 0;
-      padding: 16px 16px 96px;
-      background: var(--bg-gradient);
+      padding: 16px 14px 92px;
+      background: var(--bg-grad);
       min-height: 100vh;
       color: var(--text-main);
       user-select: none;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Top Header with Light / Dark Mode Toggle */
-    .top-bar {
+    .container {
       max-width: 780px;
-      margin: 0 auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card-bg);
-      padding: 12px 16px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      transition: background 0.25s ease, border-color 0.25s ease;
+      margin: 0 auto;
     }
 
-    .brand-wrap {
+    .top-bar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--accent-dark);
-      color: var(--accent-text-on-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .brand-title {
+    .app-heading {
       font-size: 1.1rem;
       font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .theme-btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 12px;
+      gap: 8px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn, .notif-btn {
       border: 1px solid var(--border);
-      background: var(--surface-pill);
+      background: var(--soft-bg);
       color: var(--text-main);
+      border-radius: 12px;
+      padding: 7px 12px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
 
-    .theme-btn:hover {
-      transform: translateY(-1px);
+    .theme-btn:hover, .notif-btn:hover {
+      background: var(--pill-bg);
     }
 
-    /* Categories Grid (Tab 1) */
+    .reminder-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    body.dark .reminder-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+    }
+
+    .reminder-banner-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reminder-chip {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .grid {
-      max-width: 780px;
-      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     @media (max-width: 560px) {
@@ -149,19 +159,14 @@
     .card {
       background: var(--card-bg);
       border-radius: 24px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: var(--shadow-card);
+      gap: 14px;
+      box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
     }
 
     .card-header {
@@ -189,19 +194,19 @@
     }
 
     .title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .reset-btn {
-      background: var(--surface-pill);
+      background: var(--pill-bg);
       color: var(--text-muted);
       border: none;
       border-radius: 10px;
       padding: 6px 10px;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -217,7 +222,7 @@
 
     .period-switch {
       display: inline-flex;
-      background: var(--surface-pill);
+      background: var(--pill-bg);
       padding: 3px;
       border-radius: 10px;
       gap: 2px;
@@ -238,38 +243,42 @@
     }
 
     .period-pill.active {
-      background: var(--accent-dark);
-      color: var(--accent-text-on-dark);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    body.dark .period-pill.active {
+      background: #3b82f6;
+      color: #ffffff;
     }
 
     .circle-section {
       display: flex;
       align-items: center;
-      gap: 16px;
-      background: var(--surface-subtle);
-      padding: 14px;
+      gap: 14px;
+      background: var(--soft-bg);
+      padding: 12px;
       border-radius: 18px;
       border: 1px solid var(--border);
-      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .ring-wrap {
       position: relative;
-      width: 86px;
-      height: 86px;
+      width: 82px;
+      height: 82px;
       flex-shrink: 0;
     }
 
     .ring-wrap svg {
       transform: rotate(-90deg);
-      width: 86px;
-      height: 86px;
+      width: 82px;
+      height: 82px;
     }
 
     .ring-bg {
       fill: none;
-      stroke: var(--ring-track);
+      stroke: var(--ring-bg);
       stroke-width: 8;
     }
 
@@ -291,13 +300,13 @@
     }
 
     .ring-pct {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       line-height: 1.1;
     }
 
     .ring-sub {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -306,9 +315,8 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.83rem;
-      min-width: 0;
+      gap: 5px;
+      font-size: 0.82rem;
     }
 
     .stat-row {
@@ -335,85 +343,70 @@
       margin: 2px 0;
     }
 
-    /* Extra Expenses Note History (Only for 'extra' category) */
-    .extra-log-box {
+    .extra-items {
       margin-top: 10px;
-      background: var(--surface-subtle);
+      background: var(--soft-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .extra-log-title {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .extra-log-list {
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 130px;
+      max-height: 140px;
       overflow-y: auto;
     }
 
-    .extra-log-item {
+    .extra-item-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       font-size: 0.8rem;
-      padding: 6px 8px;
-      border-radius: 10px;
+      padding: 5px 8px;
+      border-radius: 9px;
       background: var(--card-bg);
       border: 1px solid var(--border);
     }
 
-    .extra-log-note {
-      font-weight: 600;
-      color: var(--text-main);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .extra-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
     }
 
-    .extra-log-meta {
+    .extra-item-title {
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .extra-item-meta {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .extra-item-right {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .extra-log-amt {
+    .extra-item-amt {
       font-weight: 700;
       color: #8b5cf6;
     }
 
-    .del-item-btn {
+    .del-mini-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: #ef4444;
+      font-weight: 800;
       cursor: pointer;
-      font-size: 0.8rem;
-      padding: 2px 4px;
+      padding: 2px 5px;
       border-radius: 6px;
-    }
-
-    .del-item-btn:hover {
-      background: #fee2e2;
-      color: #dc2626;
-    }
-
-    .extra-empty {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 4px 0;
+      font-size: 0.82rem;
     }
 
     .actions {
@@ -423,14 +416,14 @@
     }
 
     button.btn {
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--card-bg);
+      background: var(--soft-bg);
       color: var(--text-main);
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       transition: all 0.15s ease;
       display: flex;
       align-items: center;
@@ -440,10 +433,6 @@
 
     button.btn:active {
       transform: scale(0.97);
-    }
-
-    button.btn.secondary:hover {
-      background: var(--surface-subtle);
     }
 
     button.btn.primary {
@@ -456,7 +445,7 @@
       display: none;
       margin-top: 10px;
       padding-top: 12px;
-      border-top: 1px dashed var(--border-dashed);
+      border-top: 1px dashed var(--border);
       animation: fadeIn 0.2s ease;
     }
 
@@ -476,7 +465,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: var(--surface-pill);
+      background: var(--pill-bg);
       padding: 4px;
       border-radius: 10px;
     }
@@ -485,7 +474,7 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 7px 10px;
       border-radius: 7px;
@@ -504,75 +493,69 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    input {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      background: var(--surface-subtle);
-      color: var(--text-main);
       outline: none;
-      transition: border-color 0.15s, background 0.25s;
+      background: var(--soft-bg);
+      color: var(--text-main);
+      transition: border-color 0.15s;
     }
 
-    input:focus {
-      border-color: var(--text-main);
+    input:focus, select:focus, textarea:focus {
+      border-color: #3b82f6;
     }
 
     .save-btn {
       padding: 10px 16px;
       border-radius: 10px;
       border: none;
-      background: var(--accent-dark);
-      color: var(--accent-text-on-dark);
+      background: #0f172a;
+      color: #fff;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    body.dark .save-btn {
+      background: #3b82f6;
     }
 
     .cancel-btn {
       padding: 10px 12px;
       border-radius: 10px;
       border: none;
-      background: var(--surface-pill);
-      color: var(--text-muted);
+      background: var(--pill-bg);
+      color: var(--text-main);
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Tab 2: Total Expense Summary & Chart View */
-    .summary-wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      display: none;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .summary-wrap.active {
-      display: flex;
-    }
-
+    /* Summary & Chart Tab */
     .summary-card {
       background: var(--card-bg);
       border-radius: 24px;
       padding: 20px;
+      box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-    }
-
-    .summary-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .summary-heading {
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .summary-title {
       font-size: 1.15rem;
       font-weight: 800;
     }
@@ -580,8 +563,7 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
     }
 
     @media (max-width: 560px) {
@@ -589,55 +571,53 @@
     }
 
     .kpi-box {
-      background: var(--surface-subtle);
+      background: var(--soft-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
-    .kpi-val {
-      font-size: 1.1rem;
+    .kpi-value {
+      font-size: 1rem;
       font-weight: 800;
-      margin-top: 4px;
     }
 
     .chart-box {
-      background: var(--surface-subtle);
+      background: var(--soft-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
-    }
-
-    .chart-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .bar-list {
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .bar-item-head {
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 5px;
     }
 
     .bar-track {
-      height: 12px;
+      height: 14px;
+      background: var(--pill-bg);
       border-radius: 999px;
-      background: var(--ring-track);
       overflow: hidden;
     }
 
@@ -647,101 +627,302 @@
       transition: width 0.45s ease;
     }
 
-    /* Bottom Navigation Tab Bar */
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 8px 16px 12px;
-      z-index: 50;
-      transition: background 0.25s ease, border-color 0.25s ease;
+    /* Calendar Tab */
+    .cal-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .bottom-nav-inner {
-      max-width: 780px;
-      margin: 0 auto;
+    .cal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-month-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .cal-nav-btn {
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cal-weekdays, .cal-days {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-wd {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--soft-bg);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: #3b82f6;
+    }
+
+    .cal-day.selected {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    body.dark .cal-day.selected {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      height: 6px;
+      align-items: center;
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .event-form {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .nav-tab {
-      border: 1px solid transparent;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
+    .event-list {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       gap: 8px;
-      transition: all 0.2s ease;
     }
 
-    .nav-tab.active {
-      background: var(--accent-dark);
-      color: var(--accent-text-on-dark);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    .event-item {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px 10px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #3b82f6;
+      background: var(--soft-bg);
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="brand-wrap">
-      <div class="brand-logo">රු</div>
-      <div>
-        <div class="brand-title">වියදම් සටහන</div>
-        <div class="brand-sub" id="headerSubtitle">කාණ්ඩ 4 • මාසික සහ සතිපතා</div>
+  <div class="container">
+    <div class="top-bar">
+      <div class="app-heading">
+        <span>💼</span>
+        <span>වියදම් සහ කාලසටහන</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="notif-btn" id="notifPermBtn" onclick="requestNotifPermission()">
+          <span>🔔</span>
+          <span id="notifStatusText">Remind On</span>
+        </button>
+        <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
       </div>
     </div>
-    <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Light / Dark Mode මාරු කරන්න">
-      <span id="themeIcon">🌙</span>
-      <span id="themeLabel">Dark Mode</span>
-    </button>
-  </header>
 
-  <!-- Tab 1: Categories Grid -->
-  <main class="grid" id="app"></main>
+    <div id="dueRemindersBox" class="reminder-banner hidden"></div>
 
-  <!-- Tab 2: Total Expense Summary & Chart -->
-  <section class="summary-wrap" id="summaryView" aria-label="මුළු වියදම සහ ප්‍රස්ථාරය">
-    <div class="summary-card">
-      <div class="summary-top">
-        <div class="summary-heading">📊 මුළු වියදම් සාරාංශය</div>
-        <div class="period-switch" style="margin-top:0;">
-          <button type="button" class="period-pill" id="sumPeriodMonthly" onclick="setSummaryPeriod('monthly')">මාසෙට</button>
-          <button type="button" class="period-pill" id="sumPeriodWeekly" onclick="setSummaryPeriod('weekly')">සතියකට</button>
+    <!-- TAB 1: BUDGET CARDS -->
+    <section id="tab-budget">
+      <div class="grid" id="app"></div>
+    </section>
+
+    <!-- TAB 2: CALENDAR & REMINDERS -->
+    <section id="tab-calendar" class="hidden">
+      <div class="cal-card">
+        <div class="cal-top">
+          <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">◀</button>
+          <div class="cal-month-title" id="calMonthLabel"></div>
+          <button type="button" class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
+        </div>
+
+        <div class="cal-weekdays">
+          <div class="cal-wd">ඉරි</div>
+          <div class="cal-wd">සඳු</div>
+          <div class="cal-wd">අඟ</div>
+          <div class="cal-wd">බදා</div>
+          <div class="cal-wd">බ්‍රහ</div>
+          <div class="cal-wd">සිකු</div>
+          <div class="cal-wd">සෙන</div>
+        </div>
+        <div class="cal-days" id="calDaysGrid"></div>
+
+        <div class="event-form">
+          <div style="font-weight:800; font-size:0.92rem;" id="selectedDateHeading">
+            තෝරාගත් දිනයට සටහනක් එක් කරන්න
+          </div>
+
+          <div class="panel-row">
+            <select id="evType">
+              <option value="note">📝 Special Note</option>
+              <option value="birthday">🎂 Birthday</option>
+              <option value="expense">💸 වියදම් / ගෙවීම</option>
+            </select>
+            <input type="number" id="evAmount" step="any" min="0" placeholder="මුදල (Rs. - විකල්ප)" />
+          </div>
+
+          <input type="text" id="evTitle" placeholder="සටහන / උපන්දිනය / වියදමේ නම..." />
+
+          <div class="panel-row">
+            <select id="evRemindBefore">
+              <option value="none">⏰ Remind අවශ්‍ය නැත</option>
+              <option value="1h">⏰ පැය 1කට කලින්</option>
+              <option value="3h">⏰ පැය 3කට කලින්</option>
+              <option value="6h">⏰ පැය 6කට කලින්</option>
+              <option value="1d" selected>⏰ දවසකට කලින් (24h)</option>
+            </select>
+            <input type="time" id="evTime" value="09:00" />
+          </div>
+
+          <button type="button" class="save-btn" onclick="addCalendarEvent()">
+            + සටහන සුරකින්න
+          </button>
+        </div>
+
+        <div>
+          <div style="font-weight:800; font-size:0.9rem; margin-bottom:8px;" id="dayEventsTitle">
+            මෙදින සටහන්
+          </div>
+          <div class="event-list" id="dayEventsList"></div>
         </div>
       </div>
+    </section>
 
-      <div class="kpi-grid" id="summaryKpis"></div>
+    <!-- TAB 3: TOTAL & CHART -->
+    <section id="tab-summary" class="hidden">
+      <div class="summary-card">
+        <div class="summary-header">
+          <div class="summary-title">📊 මුළු වියදම් විශ්ලේෂණය</div>
+          <div class="period-switch" style="margin-top:0;">
+            <button type="button" class="period-pill active" id="sum-monthly" onclick="setSummaryPeriod('monthly')">මාසෙට</button>
+            <button type="button" class="period-pill" id="sum-weekly" onclick="setSummaryPeriod('weekly')">සතියකට</button>
+          </div>
+        </div>
 
-      <div class="chart-box">
-        <div class="chart-title" id="chartTitle">කාණ්ඩ අනුව වියදම් / ඉතුරුම් ප්‍රස්ථාරය</div>
-        <div class="bar-list" id="summaryBars"></div>
+        <div class="kpi-grid" id="summaryKpis"></div>
+
+        <div class="chart-box">
+          <div style="font-weight:800; font-size:0.9rem;">අංශ අනුව වියදම් ප්‍රස්ථාරය</div>
+          <div id="summaryBars" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- Bottom Tab Bar -->
-  <nav class="bottom-nav" aria-label="ප්‍රධාන Tabs">
-    <div class="bottom-nav-inner">
-      <button type="button" class="nav-tab active" id="tabCardsBtn" onclick="switchTab('cards')">
-        <span>🗂️</span>
-        <span>කාණ්ඩ</span>
-      </button>
-      <button type="button" class="nav-tab" id="tabSummaryBtn" onclick="switchTab('summary')">
-        <span>📈</span>
-        <span>මුළු වියදම</span>
-      </button>
-    </div>
+  <!-- BOTTOM TAB BAR -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" id="nav-budget" onclick="switchTab('budget')">
+      <span>💳</span>
+      <span>වියදම්</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-calendar" onclick="switchTab('calendar')">
+      <span>📅</span>
+      <span>Calendar</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-summary" onclick="switchTab('summary')">
+      <span>📈</span>
+      <span>මුළු වියදම</span>
+    </button>
   </nav>
 
   <script>
@@ -753,45 +934,56 @@
     ];
 
     const STORAGE_KEY = "simple_4_budget_pwa_v3";
-    const THEME_KEY = "wiyadam_theme_mode";
-    const RADIUS = 36;
+    const THEME_KEY = "budget_pwa_theme_v1";
+    const EVENTS_KEY = "budget_pwa_calendar_events_v1";
+    const NOTIFIED_KEY = "budget_pwa_notified_ids_v1";
+
+    const RADIUS = 34;
     const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-    let activeTab = "cards";
+    let currentTab = "budget";
     let summaryPeriod = "monthly";
 
+    const todayObj = new Date();
+    let calYear = todayObj.getFullYear();
+    let calMonth = todayObj.getMonth();
+    let selectedDateStr = formatDateKey(todayObj);
+
+    function formatDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
     function createEmptyPeriod() {
-      return { assigned: 0, spent: 0, logs: [] };
+      return { assigned: 0, spent: 0, extraItems: [] };
     }
 
     function normalizeCategoryState(rawCat) {
-      const parsePeriod = (p) => ({
+      const normPeriod = (p) => ({
         assigned: Number(p?.assigned) || 0,
         spent: Number(p?.spent) || 0,
-        logs: Array.isArray(p?.logs) ? p.logs : []
+        extraItems: Array.isArray(p?.extraItems) ? p.extraItems : []
       });
 
       if (rawCat && typeof rawCat.monthly === "object" && typeof rawCat.weekly === "object") {
         return {
           activePeriod: rawCat.activePeriod === "weekly" ? "weekly" : "monthly",
-          monthly: parsePeriod(rawCat.monthly),
-          weekly: parsePeriod(rawCat.weekly)
+          monthly: normPeriod(rawCat.monthly),
+          weekly: normPeriod(rawCat.weekly)
         };
       }
       return {
         activePeriod: "monthly",
-        monthly: {
-          assigned: Number(rawCat?.assigned) || 0,
-          spent: Number(rawCat?.spent) || 0,
-          logs: []
-        },
+        monthly: { assigned: Number(rawCat?.assigned) || 0, spent: Number(rawCat?.spent) || 0, extraItems: [] },
         weekly: createEmptyPeriod()
       };
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("simple_4_budget_pwa_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
           const normalized = {};
@@ -809,193 +1001,65 @@
     }
 
     let state = loadState();
-
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.body.classList.toggle("dark", isDark);
-      const iconEl = document.getElementById("themeIcon");
-      const labelEl = document.getElementById("themeLabel");
-      if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
-      if (labelEl) labelEl.textContent = isDark ? "Light Mode" : "Dark Mode";
+    function loadEvents() {
+      try {
+        const raw = localStorage.getItem(EVENTS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
     }
 
-    window.toggleTheme = function() {
-      const nextMode = document.body.classList.contains("dark") ? "light" : "dark";
-      try { localStorage.setItem(THEME_KEY, nextMode); } catch (e) {}
-      applyTheme(nextMode);
-    };
+    let events = loadEvents();
+    function saveEvents() {
+      try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); } catch (e) {}
+    }
 
-    function initTheme() {
+    function loadNotifiedSet() {
       try {
-        const saved = localStorage.getItem(THEME_KEY);
-        if (saved === "dark" || saved === "light") {
-          applyTheme(saved);
-          return;
-        }
-      } catch (e) {}
-      applyTheme("light");
+        const raw = localStorage.getItem(NOTIFIED_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) { return new Set(); }
+    }
+
+    let notifiedSet = loadNotifiedSet();
+    function saveNotifiedSet() {
+      try { localStorage.setItem(NOTIFIED_KEY, JSON.stringify([...notifiedSet])); } catch (e) {}
     }
 
     function fmt(n) {
       return Number(n || 0).toLocaleString("en-US");
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    /* THEME */
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = isDark ? "Light" : "Dark";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
     }
 
-    window.switchTab = function(tabName) {
-      activeTab = tabName;
-      const cardsEl = document.getElementById("app");
-      const summaryEl = document.getElementById("summaryView");
-      const tabCardsBtn = document.getElementById("tabCardsBtn");
-      const tabSummaryBtn = document.getElementById("tabSummaryBtn");
-
-      if (tabName === "summary") {
-        cardsEl.style.display = "none";
-        summaryEl.classList.add("active");
-        tabCardsBtn.classList.remove("active");
-        tabSummaryBtn.classList.add("active");
-        renderSummary();
-      } else {
-        cardsEl.style.display = "";
-        summaryEl.classList.remove("active");
-        tabCardsBtn.classList.add("active");
-        tabSummaryBtn.classList.remove("active");
-        render();
-      }
+    window.toggleTheme = function() {
+      const next = document.body.classList.contains("dark") ? "light" : "dark";
+      applyTheme(next);
     };
 
-    window.setSummaryPeriod = function(period) {
-      summaryPeriod = period === "weekly" ? "weekly" : "monthly";
-      renderSummary();
-    };
-
-    function renderSummary() {
-      const monthlyBtn = document.getElementById("sumPeriodMonthly");
-      const weeklyBtn = document.getElementById("sumPeriodWeekly");
-      if (monthlyBtn && weeklyBtn) {
-        monthlyBtn.classList.toggle("active", summaryPeriod === "monthly");
-        weeklyBtn.classList.toggle("active", summaryPeriod === "weekly");
-      }
-
-      const periodLabel = summaryPeriod === "weekly" ? "සතියකට" : "මාසෙට";
-      const chartTitle = document.getElementById("chartTitle");
-      if (chartTitle) {
-        chartTitle.textContent = `${periodLabel} කාණ්ඩ අනුව වියදම් / ඉතුරුම් ප්‍රස්ථාරය`;
-      }
-
-      // Calculate totals across expense categories (food, boarding, extra) and all categories
-      let totalExpenseAssigned = 0;
-      let totalExpenseSpent = 0;
-      let totalSavingsSaved = 0;
-
-      const rows = CATEGORIES.map(cat => {
-        const pData = state[cat.id]?.[summaryPeriod] || createEmptyPeriod();
-        const assigned = Number(pData.assigned) || 0;
-        const spent = Number(pData.spent) || 0;
-        if (cat.id === "savings") {
-          totalSavingsSaved += spent;
-        } else {
-          totalExpenseAssigned += assigned;
-          totalExpenseSpent += spent;
-        }
-        return { cat, assigned, spent };
+    /* TABS */
+    window.switchTab = function(tab) {
+      currentTab = tab;
+      ["budget", "calendar", "summary"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
       });
+      if (tab === "summary") renderSummary();
+      if (tab === "calendar") renderCalendar();
+    };
 
-      const totalRemaining = totalExpenseAssigned - totalExpenseSpent;
-
-      const kpisEl = document.getElementById("summaryKpis");
-      if (kpisEl) {
-        kpisEl.innerHTML = `
-          <div class="kpi-box">
-            <div class="kpi-label">මුළු වෙන් කළ වියදම (${periodLabel})</div>
-            <div class="kpi-val">Rs. ${fmt(totalExpenseAssigned)}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">මුළු වියදම (${periodLabel})</div>
-            <div class="kpi-val" style="color:#ef4444;">Rs. ${fmt(totalExpenseSpent)}</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">මුළු ඉතිරිය / ඉතුරුම්</div>
-            <div class="kpi-val" style="color:${totalRemaining < 0 ? '#dc2626' : '#10b981'};">
-              Rs. ${fmt(totalRemaining)} <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">(ඉතුරුම්: Rs. ${fmt(totalSavingsSaved)})</span>
-            </div>
-          </div>
-        `;
-      }
-
-      const maxVal = Math.max(
-        1,
-        ...rows.map(r => Math.max(r.assigned, r.spent))
-      );
-
-      const barsEl = document.getElementById("summaryBars");
-      if (barsEl) {
-        barsEl.innerHTML = rows.map(({ cat, assigned, spent }) => {
-          const widthPct = Math.min(100, Math.round((spent / maxVal) * 100));
-          const isOver = cat.id !== "savings" && assigned > 0 && spent > assigned;
-          const barColor = isOver ? "#ef4444" : cat.color;
-          const metricText = cat.id === "savings"
-            ? `ඉතිරි කළේ: Rs. ${fmt(spent)} / ඉලක්කය: Rs. ${fmt(assigned)}`
-            : `වියදම: Rs. ${fmt(spent)} / වෙන් කළේ: Rs. ${fmt(assigned)}`;
-
-          return `
-            <div>
-              <div class="bar-item-head">
-                <span>${cat.icon} ${cat.name}</span>
-                <span>${metricText}</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${widthPct}%; background:${barColor};"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-    }
-
-    function renderExtraLogsHtml(catId, period, logs) {
-      if (catId !== "extra") return "";
-      const periodLogs = (logs || []).filter(item => item.period === period);
-      if (periodLogs.length === 0) {
-        return `
-          <div class="extra-log-box">
-            <div class="extra-log-title"><span>📝 අමතර වියදම් විස්තර</span></div>
-            <div class="extra-empty">තවම විස්තර සටහන් කර නැත</div>
-          </div>
-        `;
-      }
-      return `
-        <div class="extra-log-box">
-          <div class="extra-log-title">
-            <span>📝 අමතර වියදම් විස්තර (${period === "weekly" ? "සතියකට" : "මාසෙට"})</span>
-            <span>${periodLogs.length}</span>
-          </div>
-          <div class="extra-log-list">
-            ${periodLogs.map(item => `
-              <div class="extra-log-item">
-                <span class="extra-log-note" title="${escapeHtml(item.note)}">${escapeHtml(item.note || "විස්තරයක් නැත")}</span>
-                <div class="extra-log-meta">
-                  <span class="extra-log-amt">Rs. ${fmt(item.amount)}</span>
-                  <button type="button" class="del-item-btn" onclick="deleteExtraLog('${item.id}')" title="මකන්න">✕</button>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    function render() {
+    /* BUDGET CARDS */
+    function renderBudgetCards() {
       const app = document.getElementById("app");
       app.innerHTML = "";
 
@@ -1015,7 +1079,28 @@
         const ringColor = isOver && cat.id !== "savings" ? "#ef4444" : cat.color;
         const periodLabel = period === "weekly" ? "සතියකට" : "මාසෙට";
 
-        const extraLogsSection = renderExtraLogsHtml(cat.id, period, state.extra?.logs || catState.logs || []);
+        let extraListHtml = "";
+        if (cat.id === "extra") {
+          const items = Array.isArray(s.extraItems) ? s.extraItems : [];
+          if (items.length > 0) {
+            extraListHtml = `
+              <div class="extra-items">
+                ${items.map((item, idx) => `
+                  <div class="extra-item-row">
+                    <div class="extra-item-main">
+                      <span class="extra-item-title">${escapeHtml(item.note || "වියදම")}</span>
+                      <span class="extra-item-meta">${periodLabel} • ${item.date || ""}</span>
+                    </div>
+                    <div class="extra-item-right">
+                      <span class="extra-item-amt">Rs. ${fmt(item.amount)}</span>
+                      <button type="button" class="del-mini-btn" onclick="deleteExtraItem('${cat.id}', '${period}', ${idx})" title="මකන්න">✕</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `;
+          }
+        }
 
         const card = document.createElement("div");
         card.className = "card";
@@ -1028,24 +1113,24 @@
                 </div>
                 <div class="title">${cat.name}</div>
               </div>
-              <button class="reset-btn" onclick="resetCat('${cat.id}')" title="වියදම් බින්දුවට සකසන්න">
+              <button type="button" class="reset-btn" onclick="resetCat('${cat.id}')" title="වියදම් බින්දුවට සකසන්න">
                 ↺ Reset (${periodLabel})
               </button>
             </div>
 
             <div class="period-switch" role="group" aria-label="කාල සීමාව">
-              <button class="period-pill ${period === 'monthly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'monthly')">මාසෙට</button>
-              <button class="period-pill ${period === 'weekly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'weekly')">සතියකට</button>
+              <button type="button" class="period-pill ${period === 'monthly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'monthly')">මාසෙට</button>
+              <button type="button" class="period-pill ${period === 'weekly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'weekly')">සතියකට</button>
             </div>
 
             <div class="circle-section" style="margin-top: 12px;">
               <div class="ring-wrap">
-                <svg viewBox="0 0 88 88">
-                  <circle class="ring-bg" cx="44" cy="44" r="${RADIUS}"></circle>
+                <svg viewBox="0 0 82 82">
+                  <circle class="ring-bg" cx="41" cy="41" r="${RADIUS}"></circle>
                   <circle
                     class="ring-progress"
-                    cx="44"
-                    cy="44"
+                    cx="41"
+                    cy="41"
                     r="${RADIUS}"
                     stroke="${ringColor}"
                     stroke-dasharray="${CIRCUMFERENCE}"
@@ -1070,22 +1155,22 @@
                 <div class="stat-divider"></div>
                 <div class="stat-row">
                   <span class="stat-label">${cat.id === 'savings' ? 'තව ඉතිරි:' : 'ඉතිරිය:'}</span>
-                  <span class="stat-val" style="color:${rem < 0 && cat.id !== 'savings' ? '#dc2626' : '#059669'}">
+                  <span class="stat-val" style="color:${rem < 0 && cat.id !== 'savings' ? '#dc2626' : '#10b981'}">
                     Rs. ${fmt(rem)}
                   </span>
                 </div>
               </div>
             </div>
 
-            ${extraLogsSection}
+            ${extraListHtml}
           </div>
 
           <div>
             <div class="actions">
-              <button class="btn secondary" onclick="openPanel('${cat.id}', 'assign')">
+              <button type="button" class="btn" onclick="openPanel('${cat.id}', 'assign')">
                 ✏️ වෙන් කරන්න
               </button>
-              <button class="btn primary" style="background:${cat.color}" onclick="openPanel('${cat.id}', 'spend')">
+              <button type="button" class="btn primary" style="background:${cat.color}" onclick="openPanel('${cat.id}', 'spend')">
                 ${cat.actionLabel}
               </button>
             </div>
@@ -1096,28 +1181,31 @@
       });
     }
 
-    window.deleteExtraLog = function(logId) {
-      const extraCat = state.extra;
-      if (!extraCat) return;
-      const allLogs = extraCat.logs || [];
-      const target = allLogs.find(l => l.id === logId);
-      if (!target) return;
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      extraCat.logs = allLogs.filter(l => l.id !== logId);
-      const p = target.period === "weekly" ? "weekly" : "monthly";
-      if (extraCat[p]) {
-        extraCat[p].spent = Math.max(0, (Number(extraCat[p].spent) || 0) - (Number(target.amount) || 0));
+    window.deleteExtraItem = function(catId, period, index) {
+      const pState = state[catId]?.[period];
+      if (!pState || !Array.isArray(pState.extraItems)) return;
+      const removed = pState.extraItems[index];
+      pState.extraItems.splice(index, 1);
+      if (removed && typeof removed.amount === "number") {
+        pState.spent = Math.max(0, (Number(pState.spent) || 0) - removed.amount);
       }
       saveState();
-      render();
-      if (activeTab === "summary") renderSummary();
+      renderBudgetCards();
     };
 
     window.setCardPeriod = function(id, period) {
       if (!state[id]) return;
       state[id].activePeriod = period === "weekly" ? "weekly" : "monthly";
       saveState();
-      render();
+      renderBudgetCards();
     };
 
     window.openPanel = function(id, mode) {
@@ -1130,23 +1218,20 @@
       const panel = document.getElementById(`panel-${id}`);
       panel.classList.add("open");
 
-      const isExtraExpense = id === "extra" && mode === "spend";
-
       const renderPanelContent = () => {
         const currentAssigned = Number(catState[selectedPeriod]?.assigned || 0);
         const placeholderText = mode === "assign"
           ? `${selectedPeriod === "weekly" ? "සතියකට" : "මාසෙට"} වෙන් කරන මුදල (Rs.)`
           : `${selectedPeriod === "weekly" ? "සතියේ" : "මාසයේ"} මුදල ඇතුළත් කරන්න`;
         const initialValue = mode === "assign" ? (currentAssigned || "") : "";
+        const showExtraNote = (id === "extra" && mode === "spend");
 
         panel.innerHTML = `
           <div class="period-selector">
             <button type="button" class="period-option-btn ${selectedPeriod === 'monthly' ? 'selected' : ''}" id="opt-monthly-${id}">මාසෙට (Monthly)</button>
             <button type="button" class="period-option-btn ${selectedPeriod === 'weekly' ? 'selected' : ''}" id="opt-weekly-${id}">සතියකට (Weekly)</button>
           </div>
-          ${isExtraExpense ? `
-            <input type="text" id="note-${id}" placeholder="වියදම මොකක්ද? (උදා: බස් ගාස්තු, බෙහෙත්)" />
-          ` : ""}
+          ${showExtraNote ? `<input type="text" id="note-${id}" placeholder="වියදම මොකක්ද? (උදා: පොතක්, කොණ්ඩේ කැපීම...)" />` : ""}
           <div class="panel-row">
             <input type="number" step="any" min="0" inputmode="decimal" id="input-${id}" value="${initialValue}" placeholder="${placeholderText}" />
             <button type="button" class="save-btn" id="save-${id}">OK</button>
@@ -1156,8 +1241,8 @@
 
         const optMonthly = document.getElementById(`opt-monthly-${id}`);
         const optWeekly = document.getElementById(`opt-weekly-${id}`);
-        const noteInput = isExtraExpense ? document.getElementById(`note-${id}`) : null;
         const input = document.getElementById(`input-${id}`);
+        const noteInput = document.getElementById(`note-${id}`);
         const saveBtn = document.getElementById(`save-${id}`);
         const cancelBtn = document.getElementById(`cancel-${id}`);
 
@@ -1175,31 +1260,27 @@
             catState[selectedPeriod].assigned = val;
           } else {
             catState[selectedPeriod].spent = (Number(catState[selectedPeriod].spent) || 0) + val;
-            if (isExtraExpense && val > 0) {
-              const reasonText = (noteInput?.value || "").trim() || "අමතර වියදම";
-              if (!Array.isArray(catState.logs)) catState.logs = [];
-              catState.logs.unshift({
-                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                note: reasonText,
+            if (showExtraNote) {
+              if (!Array.isArray(catState[selectedPeriod].extraItems)) {
+                catState[selectedPeriod].extraItems = [];
+              }
+              const noteText = (noteInput?.value || "").trim() || "විස්තරයක් සඳහන් කර නැත";
+              catState[selectedPeriod].extraItems.unshift({
+                note: noteText,
                 amount: val,
-                period: selectedPeriod
+                date: formatDateKey(new Date())
               });
             }
           }
           saveState();
-          render();
-          if (activeTab === "summary") renderSummary();
+          renderBudgetCards();
         };
 
         saveBtn.onclick = submit;
         cancelBtn.onclick = () => closePanel(id);
         input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-        if (noteInput) {
-          noteInput.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-          noteInput.focus();
-        } else {
-          input.focus();
-        }
+        if (noteInput) noteInput.onkeydown = (e) => { if (e.key === "Enter") submit(); };
+        input.focus();
       };
 
       renderPanelContent();
@@ -1217,16 +1298,328 @@
       const period = state[id]?.activePeriod || "monthly";
       if (!state[id][period]) state[id][period] = createEmptyPeriod();
       state[id][period].spent = 0;
-      if (id === "extra" && Array.isArray(state.extra.logs)) {
-        state.extra.logs = state.extra.logs.filter(item => item.period !== period);
-      }
+      if (id === "extra") state[id][period].extraItems = [];
       saveState();
-      render();
-      if (activeTab === "summary") renderSummary();
+      renderBudgetCards();
     };
 
-    initTheme();
-    render();
+    /* SUMMARY & CHART */
+    window.setSummaryPeriod = function(p) {
+      summaryPeriod = p;
+      document.getElementById("sum-monthly").classList.toggle("active", p === "monthly");
+      document.getElementById("sum-weekly").classList.toggle("active", p === "weekly");
+      renderSummary();
+    };
+
+    function renderSummary() {
+      let totalAssigned = 0;
+      let totalSpent = 0;
+
+      CATEGORIES.forEach(cat => {
+        const pData = state[cat.id]?.[summaryPeriod] || createEmptyPeriod();
+        totalAssigned += Number(pData.assigned) || 0;
+        totalSpent += Number(pData.spent) || 0;
+      });
+
+      const remaining = totalAssigned - totalSpent;
+      const pLabel = summaryPeriod === "weekly" ? "සතිපතා" : "මාසික";
+
+      document.getElementById("summaryKpis").innerHTML = `
+        <div class="kpi-box">
+          <span class="kpi-label">මුළු වෙන් කිරීම (${pLabel})</span>
+          <span class="kpi-value">Rs. ${fmt(totalAssigned)}</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">මුළු වියදම් / ඉතුරුම්</span>
+          <span class="kpi-value" style="color:#3b82f6;">Rs. ${fmt(totalSpent)}</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">මුළු ඉතිරිය</span>
+          <span class="kpi-value" style="color:${remaining < 0 ? '#ef4444' : '#10b981'};">Rs. ${fmt(remaining)}</span>
+        </div>
+      `;
+
+      const maxVal = Math.max(
+        1,
+        ...CATEGORIES.map(cat => Number(state[cat.id]?.[summaryPeriod]?.spent) || 0)
+      );
+
+      document.getElementById("summaryBars").innerHTML = CATEGORIES.map(cat => {
+        const spent = Number(state[cat.id]?.[summaryPeriod]?.spent) || 0;
+        const assigned = Number(state[cat.id]?.[summaryPeriod]?.assigned) || 0;
+        const widthPct = Math.min(100, Math.round((spent / maxVal) * 100));
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${cat.icon} ${cat.name}</span>
+              <span>Rs. ${fmt(spent)} <span style="color:var(--text-muted); font-weight:500;">/ Rs. ${fmt(assigned)}</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${widthPct}%; background:${cat.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* CALENDAR & REMINDERS */
+    const MONTH_NAMES_SI = [
+      "ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි",
+      "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"
+    ];
+
+    window.changeMonth = function(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      renderCalendar();
+    };
+
+    window.selectCalendarDay = function(dateStr) {
+      selectedDateStr = dateStr;
+      renderCalendar();
+    };
+
+    function typeMeta(type) {
+      if (type === "birthday") return { label: "🎂 Birthday", color: "#ec4899", bg: "rgba(236,72,153,0.14)" };
+      if (type === "expense") return { label: "💸 වියදම", color: "#f97316", bg: "rgba(249,115,22,0.14)" };
+      return { label: "📝 Special Note", color: "#3b82f6", bg: "rgba(59,130,246,0.14)" };
+    }
+
+    function remindLabel(code) {
+      const map = {
+        "none": "Remind නැත",
+        "1h": "පැය 1කට කලින්",
+        "3h": "පැය 3කට කලින්",
+        "6h": "පැය 6කට කලින්",
+        "1d": "දවසකට කලින්"
+      };
+      return map[code] || "Remind නැත";
+    }
+
+    window.addCalendarEvent = function() {
+      const titleEl = document.getElementById("evTitle");
+      const typeEl = document.getElementById("evType");
+      const amtEl = document.getElementById("evAmount");
+      const timeEl = document.getElementById("evTime");
+      const remEl = document.getElementById("evRemindBefore");
+
+      const title = (titleEl.value || "").trim();
+      if (!title) {
+        titleEl.focus();
+        return;
+      }
+
+      const newEv = {
+        id: "ev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: selectedDateStr,
+        time: timeEl.value || "09:00",
+        type: typeEl.value,
+        amount: amtEl.value ? parseFloat(amtEl.value) : null,
+        title,
+        remindBefore: remEl.value
+      };
+
+      events.push(newEv);
+      saveEvents();
+      titleEl.value = "";
+      amtEl.value = "";
+      renderCalendar();
+      checkReminders();
+    };
+
+    window.deleteCalendarEvent = function(id) {
+      events = events.filter(e => e.id !== id);
+      saveEvents();
+      renderCalendar();
+      checkReminders();
+    };
+
+    function renderCalendar() {
+      document.getElementById("calMonthLabel").textContent = `${calYear} ${MONTH_NAMES_SI[calMonth]}`;
+      document.getElementById("selectedDateHeading").textContent = `📅 ${selectedDateStr} දිනට සටහනක් එක් කරන්න`;
+      document.getElementById("dayEventsTitle").textContent = `${selectedDateStr} දින සටහන්`;
+
+      const firstDayIndex = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayKey = formatDateKey(new Date());
+
+      const grid = document.getElementById("calDaysGrid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < firstDayIndex; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "cal-day empty";
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dKey = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const dayEvs = events.filter(e => e.date === dKey);
+        const isToday = dKey === todayKey;
+        const isSelected = dKey === selectedDateStr;
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `cal-day ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}`;
+        cell.onclick = () => selectCalendarDay(dKey);
+
+        const dots = dayEvs.slice(0, 3).map(ev => {
+          const c = typeMeta(ev.type).color;
+          return `<span class="cal-dot" style="background:${c};"></span>`;
+        }).join("");
+
+        cell.innerHTML = `
+          <span>${day}</span>
+          <div class="cal-dots">${dots}</div>
+        `;
+        grid.appendChild(cell);
+      }
+
+      const dayList = events
+        .filter(e => e.date === selectedDateStr)
+        .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+
+      const listEl = document.getElementById("dayEventsList");
+      if (dayList.length === 0) {
+        listEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.84rem; padding:8px;">මෙම දිනයට සටහන් නොමැත.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = dayList.map(ev => {
+        const meta = typeMeta(ev.type);
+        const amtText = ev.amount && !isNaN(ev.amount) ? ` • <strong>Rs. ${fmt(ev.amount)}</strong>` : "";
+        return `
+          <div class="event-item">
+            <div>
+              <span class="badge-tag" style="background:${meta.bg}; color:${meta.color};">${meta.label}</span>
+              <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(ev.title)}${amtText}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+                🕒 ${ev.time} • ${remindLabel(ev.remindBefore)}
+              </div>
+            </div>
+            <button type="button" class="del-mini-btn" onclick="deleteCalendarEvent('${ev.id}')" title="මකන්න">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* NOTIFICATIONS & REMINDERS */
+    function updateNotifBtnLabel() {
+      const txt = document.getElementById("notifStatusText");
+      if (!("Notification" in window)) {
+        txt.textContent = "In-App Alert";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        txt.textContent = "Notify On ✓";
+      } else if (Notification.permission === "denied") {
+        txt.textContent = "Blocked";
+      } else {
+        txt.textContent = "Remind On";
+      }
+    }
+
+    window.requestNotifPermission = async function() {
+      if (!("Notification" in window)) {
+        alert("මෙම බ්‍රව්සරයේ System Notification සඳහා සහාය නැත; ඇප් එක ඇතුළත Reminder Banner පෙන්වනු ඇත.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotifBtnLabel();
+      if (perm === "granted") {
+        new Notification("වියදම් සහ කාලසටහන", {
+          body: "Reminders සක්‍රීය කරන ලදී! උපන්දින, සටහන් සහ වියදම් මතක් කරනු ලැබේ."
+        });
+      }
+      checkReminders();
+    };
+
+    function getEventDateTime(ev) {
+      const [y, m, d] = (ev.date || "").split("-").map(Number);
+      const [hh, mm] = (ev.time || "09:00").split(":").map(Number);
+      return new Date(y || 2026, (m || 1) - 1, d || 1, hh || 9, mm || 0, 0);
+    }
+
+    function getLeadMs(code) {
+      if (code === "1h") return 1 * 60 * 60 * 1000;
+      if (code === "3h") return 3 * 60 * 60 * 1000;
+      if (code === "6h") return 6 * 60 * 60 * 1000;
+      if (code === "1d") return 24 * 60 * 60 * 1000;
+      return null;
+    }
+
+    function checkReminders() {
+      const now = Date.now();
+      const dueList = [];
+
+      events.forEach(ev => {
+        const leadMs = getLeadMs(ev.remindBefore);
+        if (!leadMs) return;
+        const evTime = getEventDateTime(ev).getTime();
+        const triggerAt = evTime - leadMs;
+
+        // Trigger once window is reached (up to 48h past trigger so user still sees it)
+        if (now >= triggerAt && now <= evTime + 24 * 60 * 60 * 1000) {
+          dueList.push(ev);
+          const notifKey = `${ev.id}_${ev.remindBefore}`;
+          if (!notifiedSet.has(notifKey)) {
+            notifiedSet.add(notifKey);
+            saveNotifiedSet();
+            if ("Notification" in window && Notification.permission === "granted") {
+              try {
+                const amtPart = ev.amount ? ` (Rs. ${fmt(ev.amount)})` : "";
+                new Notification(`🔔 Reminder: ${ev.title}${amtPart}`, {
+                  body: `${ev.date} ${ev.time} — ${remindLabel(ev.remindBefore)}`
+                });
+              } catch (e) {}
+            }
+          }
+        }
+      });
+
+      const banner = document.getElementById("dueRemindersBox");
+      if (dueList.length === 0) {
+        banner.classList.add("hidden");
+        banner.innerHTML = "";
+        return;
+      }
+
+      banner.classList.remove("hidden");
+      banner.innerHTML = `
+        <div class="reminder-banner-title">
+          <span>🔔 මතක් කිරීම් (${dueList.length})</span>
+          <button type="button" class="reset-btn" style="padding:3px 8px;" onclick="switchTab('calendar')">Calendar බලන්න</button>
+        </div>
+        ${dueList.map(ev => {
+          const meta = typeMeta(ev.type);
+          const amtPart = ev.amount ? ` • Rs. ${fmt(ev.amount)}` : "";
+          return `
+            <div class="reminder-chip">
+              <div>
+                <strong>${meta.label}:</strong> ${escapeHtml(ev.title)}${amtPart}
+                <div style="font-size:0.72rem; opacity:0.85;">${ev.date} ${ev.time} (${remindLabel(ev.remindBefore)})</div>
+              </div>
+              <button type="button" class="del-mini-btn" style="color:#fca5a5;" onclick="deleteCalendarEvent('${ev.id}')">✕</button>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    /* INIT */
+    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    applyTheme(savedTheme);
+    updateNotifBtnLabel();
+    renderBudgetCards();
+    renderCalendar();
+    checkReminders();
+    setInterval(checkReminders, 60000);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
