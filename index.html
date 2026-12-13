@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="වියදම්" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230f172a'/><text x='50%' y='55%' font-size='90' text-anchor='middle' dominant-baseline='middle' fill='white'>රු</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <title>වියදම් සටහන</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,8 +103,6 @@
       background: #fee2e2;
       color: #dc2626;
     }
-
-    /* Circular Progress & Stats Layout */
     .circle-section {
       display: flex;
       align-items: center;
@@ -154,7 +153,6 @@
       color: var(--text-muted);
       font-weight: 600;
     }
-
     .stats {
       flex: 1;
       display: flex;
@@ -180,8 +178,6 @@
       background: #e2e8f0;
       margin: 2px 0;
     }
-
-    /* Action Buttons */
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -214,8 +210,6 @@
       border: none;
       box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.15);
     }
-
-    /* Input Drawer */
     .panel {
       display: none;
       margin-top: 10px;
@@ -270,38 +264,10 @@
 
   <script>
     const CATEGORIES = [
-      {
-        id: "food",
-        name: "කෑම",
-        icon: "🍽️",
-        color: "#f97316",
-        softBg: "#fff7ed",
-        actionLabel: "+ වියදම"
-      },
-      {
-        id: "boarding",
-        name: "බෝඩිමට",
-        icon: "🏠",
-        color: "#3b82f6",
-        softBg: "#eff6ff",
-        actionLabel: "+ වියදම"
-      },
-      {
-        id: "extra",
-        name: "අමතර වියදම්",
-        icon: "🛍️",
-        color: "#8b5cf6",
-        softBg: "#f5f3ff",
-        actionLabel: "+ වියදම"
-      },
-      {
-        id: "savings",
-        name: "ඉතුරුම්",
-        icon: "💰",
-        color: "#10b981",
-        softBg: "#ecfdf5",
-        actionLabel: "+ ඉතුරුම්"
-      }
+      { id: "food", name: "කෑම", icon: "🍽️", color: "#f97316", softBg: "#fff7ed", actionLabel: "+ වියදම" },
+      { id: "boarding", name: "බෝඩිමට", icon: "🏠", color: "#3b82f6", softBg: "#eff6ff", actionLabel: "+ වියදම" },
+      { id: "extra", name: "අමතර වියදම්", icon: "🛍️", color: "#8b5cf6", softBg: "#f5f3ff", actionLabel: "+ වියදම" },
+      { id: "savings", name: "ඉතුරුම්", icon: "💰", color: "#10b981", softBg: "#ecfdf5", actionLabel: "+ ඉතුරුම්" }
     ];
 
     const STORAGE_KEY = "simple_4_budget_pwa_v1";

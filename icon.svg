@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="50%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+  <!-- Background Rounded Square -->
+  <rect width="512" height="512" rx="115" fill="url(#bgGrad)" />
+  <!-- 4 Quadrant Dots representing the 4 Budget Circles -->
+  <circle cx="152" cy="152" r="24" fill="#f97316" opacity="0.9" />
+  <circle cx="360" cy="152" r="24" fill="#3b82f6" opacity="0.9" />
+  <circle cx="152" cy="360" r="24" fill="#8b5cf6" opacity="0.9" />
+  <circle cx="360" cy="360" r="24" fill="#10b981" opacity="0.9" />
+  <!-- Center Ring -->
+  <circle cx="256" cy="256" r="118" fill="none" stroke="url(#ringGrad)" stroke-width="22" stroke-linecap="round" />
+  <!-- Center Text -->
+  <text x="256" y="282" font-family="system-ui, -apple-system, sans-serif" font-size="115" font-weight="800" text-anchor="middle" fill="#ffffff">රු</text>
+</svg>

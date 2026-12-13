@@ -1,0 +1,18 @@
+{
+  "name": "මගේ වියදම් සටහන",
+  "short_name": "වියදම්",
+  "description": "කෑම, බෝඩිම, අමතර වියදම් සහ ඉතුරුම් සමබර කරගැනීමේ ඇප් එක",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
