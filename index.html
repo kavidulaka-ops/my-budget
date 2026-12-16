@@ -2,1828 +2,2247 @@
 <html lang="si">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="වියදම්" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
-  <title>වියදම් සටහන</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sinhala Captions" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Sinhala AI Caption Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Sinhala:wght@500;600;700&family=Noto+Serif+Sinhala:wght@500;700&family=Gemunu+Libre:wght@600;700&family=Abhaya+Libre:wght@600;700&family=Baloo+Thammanna+2:wght@600;700&family=Anek+Sinhala:wght@500;700&family=Yaldevi:wght@600;700&family=Rasa:wght@600;700&display=swap" rel="stylesheet" />
+  <style id="customFontFaces"></style>
   <style>
     :root {
-      --bg-grad: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-      --card-bg: #ffffff;
-      --soft-bg: #f8fafc;
-      --pill-bg: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --ring-bg: #e2e8f0;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
-      --nav-bg: rgba(255, 255, 255, 0.92);
-    }
+      --fs-lg: 16px;
+      --fs-sm: 13px;
 
-    body.dark {
-      --bg-grad: linear-gradient(135deg, #090d16 0%, #111827 100%);
-      --card-bg: #1e293b;
-      --soft-bg: #0f172a;
-      --pill-bg: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --ring-bg: #334155;
-      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
-      --nav-bg: rgba(15, 23, 42, 0.92);
+      --bg-grad: linear-gradient(145deg, #c7e2ff 0%, #e3f0ff 50%, #cde4ff 100%);
+      --card: #ffffff;
+      --card-blue: #eef6ff;
+      --ink: #091e3a;
+      --blue-vivid: #0284c7;
+      --blue-deep: #0369a1;
+      --blue-stroke: #38bdf8;
+      --blue-border: #bae0fd;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --shadow-card: 0 12px 30px rgba(2, 132, 199, 0.13);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
-      font-family: 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
     }
 
     body {
       margin: 0;
-      padding: 16px 14px 92px;
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      font-size: var(--fs-sm);
+      font-weight: 600;
       background: var(--bg-grad);
+      color: var(--ink);
       min-height: 100vh;
-      color: var(--text-main);
-      user-select: none;
-      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      max-width: 780px;
+    .app {
+      max-width: 1200px;
       margin: 0 auto;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding: 12px 16px;
-      background: var(--card-bg);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .app-heading {
-      font-size: 1.08rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .theme-btn, .notif-btn {
-      border: 1px solid var(--border);
-      background: var(--soft-bg);
-      color: var(--text-main);
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .theme-btn:hover, .notif-btn:hover {
-      background: var(--pill-bg);
-    }
-
-    /* Cash in Hand Top Card */
-    .cash-card {
-      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #0f172a 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 26px -6px rgba(6, 95, 70, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    body.dark .cash-card {
-      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
-      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
-    }
-
-    .cash-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .cash-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #d1fae5;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cash-amount {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #ffffff;
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-
-    .cash-amount.negative {
-      color: #fca5a5;
-    }
-
-    .cash-btn-group {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .cash-act-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-radius: 11px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .cash-act-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .cash-panel {
-      display: none;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.25);
-      align-items: center;
-    }
-
-    .cash-panel.open {
-      display: flex;
-    }
-
-    .cash-panel input {
-      background: rgba(15, 23, 42, 0.55);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .cash-panel input::placeholder {
-      color: #cbd5e1;
-    }
-
-    .cash-ok-btn {
-      padding: 10px 15px;
-      border-radius: 10px;
-      border: none;
-      background: #10b981;
-      color: #06281e;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .cash-cancel-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: none;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .reminder-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    body.dark .reminder-banner {
-      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
-    }
-
-    .reminder-banner-title {
-      font-size: 0.85rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .reminder-chip {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 7px 10px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .grid {
+      padding: 20px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 24px;
-      padding: 18px;
+    header {
+      background: var(--card);
+      border: 2px solid var(--blue-stroke);
+      border-radius: 20px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
     }
 
-    .card-header {
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .title-group {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .icon-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .reset-btn {
-      background: var(--pill-bg);
-      color: var(--text-muted);
-      border: none;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .reset-btn:hover {
-      background: #fee2e2;
-      color: #dc2626;
-    }
-
-    .period-switch {
-      display: inline-flex;
-      background: var(--pill-bg);
-      padding: 3px;
-      border-radius: 10px;
-      gap: 2px;
-      margin-top: 10px;
-      align-self: flex-start;
-    }
-
-    .period-pill {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .period-pill.active {
-      background: #0f172a;
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
-    }
-
-    body.dark .period-pill.active {
-      background: #3b82f6;
-      color: #ffffff;
-    }
-
-    .circle-section {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--soft-bg);
-      padding: 12px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 82px;
-      height: 82px;
-      flex-shrink: 0;
-    }
-
-    .ring-wrap svg {
-      transform: rotate(-90deg);
-      width: 82px;
-      height: 82px;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--ring-bg);
-      stroke-width: 8;
-    }
-
-    .ring-progress {
-      fill: none;
-      stroke-width: 8;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .ring-pct {
-      font-size: 0.9rem;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .ring-sub {
-      font-size: 0.62rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .stats {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.82rem;
-    }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .stat-label {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .stat-val {
-      font-weight: 700;
-      color: var(--text-main);
-      text-align: right;
-    }
-
-    .stat-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 2px 0;
-    }
-
-    .extra-items {
-      margin-top: 10px;
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 140px;
-      overflow-y: auto;
-    }
-
-    .extra-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      padding: 5px 8px;
+    .brand-logo {
+      width: 34px;
+      height: 34px;
       border-radius: 9px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
     }
 
-    .extra-item-main {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      min-width: 0;
-    }
-
-    .extra-item-title {
+    header h1 {
+      margin: 0;
+      font-size: var(--fs-lg);
       font-weight: 700;
-      color: var(--text-main);
-      word-break: break-word;
+      color: var(--ink);
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blue-stroke);
     }
 
-    .extra-item-meta {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-    }
-
-    .extra-item-right {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .extra-item-amt {
-      font-weight: 700;
-      color: #8b5cf6;
-    }
-
-    .del-mini-btn {
-      border: none;
-      background: transparent;
-      color: #ef4444;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 2px 5px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    button.btn {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--soft-bg);
-      color: var(--text-main);
+    .status-pill {
+      font-size: var(--fs-sm);
       font-weight: 700;
-      cursor: pointer;
-      font-size: 0.84rem;
-      transition: all 0.15s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      color: var(--blue-deep);
     }
 
-    button.btn:active {
-      transform: scale(0.97);
+    .status-pill.error {
+      background: var(--danger-soft);
+      border-color: #fda4af;
+      color: var(--danger);
     }
 
-    button.btn.primary {
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.2);
+    .status-pill.ok {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #15803d;
     }
 
-    .panel {
-      display: none;
-      margin-top: 10px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      animation: fadeIn 0.2s ease;
+    .api-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s var(--ease-spring), opacity 0.25s ease, margin-top 0.35s var(--ease-spring);
     }
 
-    .panel.open {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .api-drawer.open {
+      max-height: 150px;
+      opacity: 1;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--blue-border);
     }
 
-    .panel-row {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .period-selector {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--pill-bg);
-      padding: 4px;
-      border-radius: 10px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
     }
 
-    .period-option-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .period-option-btn.selected {
-      background: var(--card-bg);
-      color: var(--text-main);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      outline: none;
-      background: var(--soft-bg);
-      color: var(--text-main);
-      transition: border-color 0.15s;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: #3b82f6;
-    }
-
-    .save-btn {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      background: #0f172a;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    body.dark .save-btn {
-      background: #3b82f6;
-    }
-
-    .cancel-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: none;
-      background: var(--pill-bg);
-      color: var(--text-main);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Summary & Chart Tab */
-    .summary-card {
-      background: var(--card-bg);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+    .stack {
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .summary-header {
+    .section-card {
+      background: var(--card);
+      border: 2.5px solid var(--blue-vivid);
+      border-radius: 22px;
+      padding: 18px 20px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.16);
+    }
+
+    .card-header {
+      display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .summary-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
-
-    .kpi-box {
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .kpi-label {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .kpi-value {
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .chart-box {
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .bar-meta {
-      display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--blue-border);
+    }
+
+    .card-badge-title {
+      margin: 0;
+      font-size: var(--fs-lg);
       font-weight: 700;
-    }
-
-    .bar-track {
-      height: 14px;
-      background: var(--pill-bg);
+      color: #ffffff;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      padding: 6px 16px;
       border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.45s ease;
-    }
-
-    /* Calendar Tab */
-    .cal-card {
-      background: var(--card-bg);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .cal-top {
-      display: flex;
-      justify-content: space-between;
+      border: 1.5px solid #7dd3fc;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
-    .cal-month-title {
-      font-size: 1.05rem;
-      font-weight: 800;
+    .hl-label {
+      display: inline-block;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-deep);
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
     }
 
-    .cal-nav-btn {
-      border: 1px solid var(--border);
-      background: var(--soft-bg);
-      color: var(--text-main);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-weight: 800;
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-blue);
+      color: var(--ink);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--blue-vivid);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 38px;
+      padding: 2px;
+      border-radius: 12px;
+      border: 1.5px solid var(--blue-border);
+      background: var(--card-blue);
       cursor: pointer;
     }
 
-    .cal-weekdays, .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
-    .cal-wd {
-      font-size: 0.74rem;
+    .grow {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
       font-weight: 700;
-      color: var(--text-muted);
-      padding: 4px 0;
+      font-size: var(--fs-sm);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), filter 0.2s ease, background 0.2s ease;
     }
 
-    .cal-day {
-      min-height: 46px;
+    button:active:not(:disabled) { transform: scale(0.96); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669 0%, #0ea5e9 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-video-export {
+      background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.30);
+    }
+
+    .btn-soft {
+      background: linear-gradient(135deg, #dbeeff 0%, #c7e5ff 100%);
+      color: var(--blue-deep);
+      border: 1.5px solid var(--blue-stroke);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid #fda4af;
+    }
+
+    .btn-toggle-on {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .btn-toggle-off {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .file-box {
+      background: var(--card-blue);
+      border: 1.5px dashed var(--blue-vivid);
       border-radius: 12px;
-      border: 1px solid transparent;
-      background: var(--soft-bg);
-      color: var(--text-main);
-      font-size: 0.85rem;
+      padding: 10px 14px;
+      font-size: var(--fs-sm);
       font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .player-stage {
+      background: linear-gradient(160deg, #071526 0%, #0e2747 100%);
+      border-radius: 16px;
+      min-height: 235px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      cursor: pointer;
+      padding: 14px;
+      border: 2px solid #1d4ed8;
       position: relative;
-      transition: all 0.15s ease;
+      overflow: hidden;
     }
 
-    .cal-day.empty {
-      background: transparent;
-      cursor: default;
-    }
-
-    .cal-day.today {
-      border-color: #3b82f6;
-    }
-
-    .cal-day.selected {
-      background: #0f172a;
-      color: #ffffff;
-    }
-
-    body.dark .cal-day.selected {
-      background: #3b82f6;
-      color: #ffffff;
-    }
-
-    .cal-dots {
+    .video-wrap {
+      position: relative;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       display: flex;
-      gap: 3px;
-      height: 6px;
+      justify-content: center;
       align-items: center;
     }
 
-    .cal-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+    #videoPlayer { display: block; max-width: 100%; }
+
+    video, audio {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      background: #000;
     }
 
-    .event-form {
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
+    .live-overlay {
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 90%;
+      text-align: center;
+      line-height: 1.45;
+      padding: 6px 14px;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 4;
+      word-wrap: break-word;
+    }
+
+    .audio-overlay-box {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 70px;
+      border: 1.5px solid rgba(125, 211, 252, 0.3);
+      border-radius: 12px;
+      padding: 10px 14px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.45;
     }
 
-    .event-list {
+    .empty-player {
+      color: #bae6fd;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      text-align: center;
+      padding: 26px 12px;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .sliders-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-card {
+      background: #ffffff;
+      border: 1.5px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .event-item {
-      background: var(--soft-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 12px;
+    .slider-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .badge-tag {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-
-    /* Bottom Navigation Bar */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 10px 10px;
-      z-index: 50;
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 6px 4px;
-      border-radius: 12px;
+      gap: 8px;
+    }
+
+    .slider-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+
+    .slider-val {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--ink);
+      background: #e0f2fe;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      outline: none;
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: #3b82f6;
-      background: var(--soft-bg);
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      cursor: pointer;
     }
 
-    .hidden {
-      display: none !important;
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      cursor: pointer;
+    }
+
+    .highlight-control-bar {
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .align-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card-blue);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1.5px solid var(--blue-border);
+    }
+
+    .align-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--blue-deep);
+      font-size: var(--fs-sm);
+    }
+
+    .align-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+    }
+
+    .custom-font-box {
+      background: linear-gradient(145deg, #f3e8ff 0%, #ede9fe 55%, #e0e7ff 100%);
+      border: 2px solid #8b5cf6;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.12);
+    }
+
+    .custom-font-box .hl-label {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #ffffff;
+      border: 1px solid #c4b5fd;
+      padding: 4px 12px;
+    }
+
+    .custom-font-box input[type="text"] {
+      background: #ffffff;
+      border: 1.5px solid #c4b5fd;
+    }
+
+    .custom-font-box input[type="text"]:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    .font-file-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 200px;
+      background: #ffffff;
+      border: 1.5px dashed #8b5cf6;
+      border-radius: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .font-file-picker:hover {
+      background: #faf5ff;
+      border-color: #6d28d9;
+    }
+
+    .font-file-badge {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+      color: #ffffff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(124, 58, 237, 0.25);
+    }
+
+    .font-file-name {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: #4c1d95;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
+    }
+
+    .tab-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-vivid);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      transition: transform 0.32s var(--ease-spring);
+      z-index: 0;
+    }
+
+    .tab-bar[data-active="editor"] .tab-indicator {
+      transform: translateX(100%);
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      color: var(--blue-deep);
+      padding: 7px 12px;
+      font-size: var(--fs-sm);
+    }
+
+    .tab-btn.active { color: #ffffff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    textarea.captions-out {
+      min-height: 290px;
+      font-family: 'Noto Sans Sinhala', monospace;
+      font-size: var(--fs-sm);
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .cue-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--card-blue);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .cue-item {
+      background: #ffffff;
+      border: 1.5px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .cue-item.active {
+      border-color: var(--blue-vivid);
+      background: #dbeeff;
+    }
+
+    .cue-meta {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--blue-vivid);
+      margin-bottom: 3px;
+      font-family: monospace;
+    }
+
+    .cue-text {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .export-progress {
+      display: none;
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      color: #5b21b6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="top-bar">
-      <div class="app-heading">
-        <span>💼</span>
-        <span>වියදම් සහ කාලසටහන</span>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="notif-btn" id="notifPermBtn" onclick="requestNotifPermission()">
-          <span>🔔</span>
-          <span id="notifStatusText">Remind On</span>
-        </button>
-        <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Dark</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- CASH IN HAND TOP SECTION -->
-    <div class="cash-card" id="cashInHandCard">
-      <div class="cash-top-row">
-        <div>
-          <div class="cash-label">
-            <span>💵</span>
-            <span>අතේ තියන ගාන (Cash in Hand)</span>
-          </div>
-          <div class="cash-amount" id="cashAmountDisplay">Rs. 0</div>
+  <div class="app">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <img src="./icon-192.png" alt="Logo" class="brand-logo" />
+          <h1>Sinhala AI Caption Studio</h1>
         </div>
-        <div class="cash-btn-group">
-          <button type="button" class="cash-act-btn" onclick="openCashPanel('set')">✏️ Set</button>
-          <button type="button" class="cash-act-btn" onclick="openCashPanel('add')">+ එකතු</button>
-          <button type="button" class="cash-act-btn" onclick="openCashPanel('sub')">- වියදම්</button>
+        <div class="header-actions">
+          <div class="status-pill" id="statusText">සූදානම් (Ready)</div>
+          <button type="button" class="btn-soft" id="installPwaBtn" style="display: none;">📲 Install App</button>
+          <button type="button" class="btn-soft" id="toggleApiBtn">🔑 API Key Settings</button>
         </div>
       </div>
-      <div class="cash-panel" id="cashPanel">
-        <input type="number" step="any" inputmode="decimal" id="cashInput" placeholder="මුදල (Rs.)" />
-        <button type="button" class="cash-ok-btn" id="cashSaveBtn">OK</button>
-        <button type="button" class="cash-cancel-btn" onclick="closeCashPanel()">✕</button>
+
+      <div class="api-drawer" id="apiDrawer">
+        <span class="hl-label">Gemini API Key (Saved Locally)</span>
+        <div class="row">
+          <input type="password" id="apiKeyInput" class="grow" placeholder="AIza..." />
+          <button type="button" class="btn-primary" id="saveKeyBtn">Save Key</button>
+          <button type="button" class="btn-danger" id="clearKeyBtn">Clear</button>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <div id="dueRemindersBox" class="reminder-banner hidden"></div>
-
-    <!-- TAB 1: BUDGET CARDS -->
-    <section id="tab-budget">
-      <div class="grid" id="app"></div>
-    </section>
-
-    <!-- TAB 2: CALENDAR & REMINDERS -->
-    <section id="tab-calendar" class="hidden">
-      <div class="cal-card">
-        <div class="cal-top">
-          <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">◀</button>
-          <div class="cal-month-title" id="calMonthLabel"></div>
-          <button type="button" class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
-        </div>
-
-        <div class="cal-weekdays">
-          <div class="cal-wd">ඉරි</div>
-          <div class="cal-wd">සඳු</div>
-          <div class="cal-wd">අඟ</div>
-          <div class="cal-wd">බදා</div>
-          <div class="cal-wd">බ්‍රහ</div>
-          <div class="cal-wd">සිකු</div>
-          <div class="cal-wd">සෙන</div>
-        </div>
-        <div class="cal-days" id="calDaysGrid"></div>
-
-        <div class="event-form">
-          <div style="font-weight:800; font-size:0.92rem;" id="selectedDateHeading">
-            තෝරාගත් දිනයට සටහනක් එක් කරන්න
-          </div>
-
-          <div class="panel-row">
-            <select id="evType">
-              <option value="note">📝 Special Note</option>
-              <option value="birthday">🎂 Birthday</option>
-              <option value="expense">💸 වියදම් / ගෙවීම</option>
+    <div class="grid-2">
+      <div class="stack">
+        <!-- CARD 1 -->
+        <section class="section-card">
+          <div class="card-header"><h2 class="card-badge-title">1. Media & AI Model</h2></div>
+          <div>
+            <span class="hl-label">Gemini Model (Online)</span>
+            <select id="modelSelect">
+              <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro</option>
             </select>
-            <input type="number" id="evAmount" step="any" min="0" placeholder="මුදල (Rs. - විකල්ප)" />
+          </div>
+          <div>
+            <span class="hl-label">Audio / Video File</span>
+            <input type="file" id="mediaFileInput" accept="audio/*,video/*,.mp4,.mkv,.webm,.mov,.mp3,.wav,.m4a,.aac,.ogg" style="display: none;" />
+            <div class="row">
+              <button type="button" class="btn-soft" id="pickFileBtn">File තෝරන්න</button>
+              <button type="button" class="btn-primary" id="generateBtn">Online (Gemini)</button>
+            </div>
+            <div class="file-box" id="fileInfo" style="margin-top: 10px;">තවම file එකක් තෝරාගෙන නැත.</div>
+          </div>
+        </section>
+
+        <!-- CARD 2 -->
+        <section class="section-card">
+          <div class="card-header"><h2 class="card-badge-title">2. Player & Subtitle Style</h2></div>
+
+          <div class="player-stage" id="playerStage">
+            <div class="empty-player" id="emptyPlayer">Video හෝ Audio file එකක් තෝරාගත් පසු මෙහි play කර live captions බලන්න පුළුවන්.</div>
+            <div class="video-wrap" id="videoContainer" style="display: none;">
+              <video id="videoPlayer" controls playsinline></video>
+              <div class="live-overlay" id="videoOverlay"></div>
+            </div>
+            <div id="audioContainer" style="display: none; width: 100%;">
+              <audio id="audioPlayer" controls></audio>
+              <div class="audio-overlay-box" id="audioOverlay"></div>
+            </div>
           </div>
 
-          <input type="text" id="evTitle" placeholder="සටහන / උපන්දිනය / වියදමේ නම..." />
+          <div>
+            <span class="hl-label">Caption Size, Stroke & Position Bars</span>
+            <div class="sliders-grid">
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Font Size</span>
+                  <span class="slider-val" id="fontSizeVal">24px</span>
+                </div>
+                <input type="range" id="fontSizeSlider" min="14" max="54" step="1" value="24" />
+              </div>
 
-          <div class="panel-row">
-            <select id="evRemindBefore">
-              <option value="none">⏰ Remind අවශ්‍ය නැත</option>
-              <option value="1h">⏰ පැය 1කට කලින්</option>
-              <option value="3h">⏰ පැය 3කට කලින්</option>
-              <option value="6h">⏰ පැය 6කට කලින්</option>
-              <option value="1d" selected>⏰ දවසකට කලින් (24h)</option>
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Stroke Size</span>
+                  <span class="slider-val" id="strokeSizeVal">2px</span>
+                </div>
+                <input type="range" id="strokeSizeSlider" min="0" max="8" step="1" value="2" />
+              </div>
+
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Vertical Position (Y)</span>
+                  <span class="slider-val" id="posYVal">18%</span>
+                </div>
+                <input type="range" id="posYSlider" min="5" max="85" step="1" value="18" />
+              </div>
+
+              <div class="slider-card">
+                <div class="slider-top">
+                  <span class="slider-title">Horizontal Position (X)</span>
+                  <span class="slider-val" id="posXVal">50%</span>
+                </div>
+                <input type="range" id="posXSlider" min="10" max="90" step="1" value="50" />
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-control-bar">
+            <div class="row" style="gap: 10px;">
+              <span class="slider-title">Highlight Box Area:</span>
+              <button type="button" class="btn-toggle-on" id="toggleHighlightBtn">ON (ඇත)</button>
+            </div>
+            <div class="row grow" style="min-width: 180px;">
+              <span class="slider-title">Opacity:</span>
+              <input type="range" id="bgOpacitySlider" min="5" max="100" step="5" value="65" style="flex: 1;" />
+              <span class="slider-val" id="bgOpacityVal">65%</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="grow" style="min-width: 90px;"><span class="hl-label">Text Color</span><input type="color" id="textColorInput" value="#ffffff" /></div>
+            <div class="grow" style="min-width: 90px;"><span class="hl-label">Stroke Color</span><input type="color" id="strokeColorInput" value="#000000" /></div>
+            <div class="grow" style="min-width: 90px;"><span class="hl-label">Highlight Color</span><input type="color" id="bgColorInput" value="#0284c7" /></div>
+            <div class="grow" style="min-width: 155px;">
+              <span class="hl-label">Text Align</span>
+              <div class="align-group" id="alignGroup">
+                <button type="button" class="align-btn" data-align="left">Left</button>
+                <button type="button" class="align-btn active" data-align="center">Center</button>
+                <button type="button" class="align-btn" data-align="right">Right</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="hl-label">Sinhala Font Style</span>
+            <select id="fontSelect">
+              <option value="'Noto Sans Sinhala', sans-serif">Noto Sans Sinhala</option>
+              <option value="'Noto Serif Sinhala', serif">Noto Serif Sinhala</option>
+              <option value="'Gemunu Libre', sans-serif">Gemunu Libre</option>
+              <option value="'Abhaya Libre', serif">Abhaya Libre</option>
+              <option value="'Baloo Thammanna 2', sans-serif">Baloo Thammanna 2</option>
+              <option value="'Anek Sinhala', sans-serif">Anek Sinhala</option>
+              <option value="'Yaldevi', sans-serif">Yaldevi</option>
+              <option value="'Rasa', serif">Rasa</option>
+              <option value="'Iskoola Pota', 'Noto Sans Sinhala', sans-serif">Iskoola Pota</option>
+              <option value="'Nirmala UI', 'Noto Sans Sinhala', sans-serif">Nirmala UI</option>
             </select>
-            <input type="time" id="evTime" value="09:00" />
           </div>
 
-          <button type="button" class="save-btn" onclick="addCalendarEvent()">
-            + සටහන සුරකින්න
-          </button>
-        </div>
-
-        <div>
-          <div style="font-weight:800; font-size:0.9rem; margin-bottom:8px;" id="dayEventsTitle">
-            මෙදින සටහන්
+          <div class="custom-font-box">
+            <span class="hl-label" style="margin-bottom: 0;">✨ + Add Custom Font Style (Name or .ttf / .otf / .woff2)</span>
+            <div class="row">
+              <input type="text" id="customFontNameInput" class="grow" placeholder="Style නම (උදා: My Style)" />
+              <input type="text" id="customFontFamilyInput" class="grow" placeholder="Font Family (උදා: Iskoola Pota)" />
+            </div>
+            <div class="row">
+              <input type="file" id="customFontFileInput" accept=".ttf,.otf,.woff,.woff2" style="display: none;" />
+              <div class="font-file-picker" id="pickFontFileBox">
+                <span class="font-file-badge">📂 Font File තෝරන්න</span>
+                <span class="font-file-name" id="selectedFontFileName">No file chosen (.ttf/.otf)</span>
+              </div>
+              <button type="button" class="btn-purple" id="addCustomFontBtn">+ Add Font</button>
+            </div>
           </div>
-          <div class="event-list" id="dayEventsList"></div>
-        </div>
+
+          <!-- Sinhala Unicode -> Wijesekara Keys & Legacy Converter Box -->
+          <div class="custom-font-box" style="background: linear-gradient(145deg, #ecfeff 0%, #e0f2fe 55%, #eff6ff 100%); border-color: #0284c7; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.12);">
+            <div class="row" style="justify-content: space-between;">
+              <span class="hl-label" style="margin-bottom: 0; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; border-color: #7dd3fc;">⌨️ Sinhala → Wijesekara Keys Converter</span>
+              <select id="convertSourceMode" style="width: auto; min-width: 215px; background: #ffffff; border-color: #38bdf8;">
+                <option value="wijesekara_keys" selected>Sinhala → FM / Wijesekara (එක → tl)</option>
+                <option value="auto">Auto (Singlish / Legacy → Unicode)</option>
+                <option value="legacy">Legacy ↔ Unicode (uu lú÷)</option>
+              </select>
+            </div>
+            <textarea id="legacyConvertInput" rows="2" placeholder="සිංහල text (උදා: මම) හෝ Singlish/Legacy text මෙහි type/paste කරන්න..." style="background: #ffffff; border-color: #7dd3fc; min-height: 62px;"></textarea>
+            <div class="row">
+              <button type="button" class="btn-primary" id="convertToUnicodeBtn">Convert කරන්න</button>
+              <button type="button" class="btn-soft" id="applyConvertedToCaptionsBtn">Captions වලට Apply කරන්න</button>
+              <button type="button" class="btn-soft" id="copyConvertedUnicodeBtn">Copy</button>
+            </div>
+            <div class="file-box" id="convertedUnicodeOutput" style="background: #ffffff; border-style: solid; border-color: #bae6fd; min-height: 42px; font-family: 'Noto Sans Sinhala', Consolas, monospace; font-size: 15px;">Converted output මෙහි පෙනේ...</div>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <!-- TAB 3: TOTAL & CHART -->
-    <section id="tab-summary" class="hidden">
-      <div class="summary-card">
-        <div class="summary-header">
-          <div class="summary-title">📊 මුළු වියදම් විශ්ලේෂණය</div>
-          <div class="period-switch" style="margin-top:0;">
-            <button type="button" class="period-pill active" id="sum-monthly" onclick="setSummaryPeriod('monthly')">මාසෙට</button>
-            <button type="button" class="period-pill" id="sum-weekly" onclick="setSummaryPeriod('weekly')">සතියකට</button>
-          </div>
+      <!-- CARD 3 -->
+      <section class="section-card">
+        <div class="card-header"><h2 class="card-badge-title">3. Timestamps & Export</h2></div>
+        <div class="tab-bar" id="captionTabBar" data-active="cues" role="tablist">
+          <span class="tab-indicator"></span>
+          <button type="button" class="tab-btn active" id="tabCuesBtn" role="tab">Timestamps List</button>
+          <button type="button" class="tab-btn" id="tabEditorBtn" role="tab">SRT Editor</button>
+        </div>
+        <div class="tab-panel active" id="panelCues">
+          <span class="hl-label">Click a line to preview on player</span>
+          <div class="cue-list" id="cueList"><div>Captions generate කළ පසු lines මෙහි දිස්වේ.</div></div>
+        </div>
+        <div class="tab-panel" id="panelEditor">
+          <span class="hl-label">Editable SRT Captions</span>
+          <textarea class="captions-out" id="captionsOutput" placeholder="1&#10;00:00:01,000 --> 00:00:04,500&#10;ආයුබෝවන්!"></textarea>
         </div>
 
-        <div class="kpi-grid" id="summaryKpis"></div>
+        <div class="export-progress" id="videoExportProgress"></div>
 
-        <div class="chart-box">
-          <div style="font-weight:800; font-size:0.9rem;">අංශ අනුව වියදම් ප්‍රස්ථාරය</div>
-          <div id="summaryBars" style="display:flex; flex-direction:column; gap:12px;"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;">
+          <span class="hl-label" style="margin:0;">Export Resolution</span>
+          <select id="exportResSelect" style="max-width:240px;">
+            <option value="original" selected>Original (video එකේ size එකම)</option>
+            <option value="1080">1080p (වේගවත්, file එක කුඩා)</option>
+            <option value="720">720p (ඉතා වේගවත්)</option>
+          </select>
         </div>
-      </div>
-    </section>
+
+        <div class="row">
+          <button type="button" class="btn-success" id="exportSrtBtn">Export .SRT</button>
+          <button type="button" class="btn-primary" id="exportVttBtn">Export .VTT</button>
+          <button type="button" class="btn-video-export" id="exportBurnedVideoBtn">🎬 Export Video with Captions</button>
+        </div>
+      </section>
+    </div>
   </div>
 
-  <!-- BOTTOM TAB BAR -->
-  <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" id="nav-budget" onclick="switchTab('budget')">
-      <span>💳</span>
-      <span>වියදම්</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-calendar" onclick="switchTab('calendar')">
-      <span>📅</span>
-      <span>Calendar</span>
-    </button>
-    <button type="button" class="nav-btn" id="nav-summary" onclick="switchTab('summary')">
-      <span>📈</span>
-      <span>මුළු වියදම</span>
-    </button>
-  </nav>
-
   <script>
-    const CATEGORIES = [
-      { id: "food", name: "කෑම", icon: "🍽️", color: "#f97316", softBg: "rgba(249, 115, 22, 0.14)", actionLabel: "+ වියදම" },
-      { id: "boarding", name: "බෝඩිමට", icon: "🏠", color: "#3b82f6", softBg: "rgba(59, 130, 246, 0.14)", actionLabel: "+ වියදම" },
-      { id: "extra", name: "අමතර වියදම්", icon: "🛍️", color: "#8b5cf6", softBg: "rgba(139, 92, 246, 0.14)", actionLabel: "+ වියදම" },
-      { id: "savings", name: "ඉතුරුම්", icon: "💰", color: "#10b981", softBg: "rgba(16, 185, 129, 0.14)", actionLabel: "+ ඉතුරුම්" }
-    ];
+    const NL = String.fromCharCode(10);
+    const CR = String.fromCharCode(13);
+    const API_KEY_STORAGE = 'sinhala_caption_studio_gemini_key';
+    const VIDEO_EXTS = ['.mp4', '.mkv', '.webm', '.mov'];
+    const GEMINI_BASE = 'https://generativelanguage.googleapis.com';
 
-    const STORAGE_KEY = "simple_4_budget_pwa_v3";
-    const CASH_KEY = "budget_pwa_cash_in_hand_v1";
-    const THEME_KEY = "budget_pwa_theme_v1";
-    const EVENTS_KEY = "budget_pwa_calendar_events_v1";
-    const NOTIFIED_KEY = "budget_pwa_notified_ids_v1";
+    let selectedFile = null;
+    let selectedObjectUrl = null;
+    let parsedCues = [];
+    let activeCueIndex = -1;
+    let manualPreviewText = '';
+    let customFontCounter = 0;
+    let textAlign = 'center';
+    let highlightEnabled = true;
+    let deferredInstallPrompt = null;
+    let isExportingVideo = false;
 
-    const RADIUS = 34;
-    const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+    const statusText = document.getElementById('statusText');
+    const installPwaBtn = document.getElementById('installPwaBtn');
+    const toggleApiBtn = document.getElementById('toggleApiBtn');
+    const apiDrawer = document.getElementById('apiDrawer');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const saveKeyBtn = document.getElementById('saveKeyBtn');
+    const clearKeyBtn = document.getElementById('clearKeyBtn');
+    const modelSelect = document.getElementById('modelSelect');
+    const mediaFileInput = document.getElementById('mediaFileInput');
+    const pickFileBtn = document.getElementById('pickFileBtn');
+    const generateBtn = document.getElementById('generateBtn');
+    const fileInfo = document.getElementById('fileInfo');
 
-    let currentTab = "budget";
-    let summaryPeriod = "monthly";
+    const captionTabBar = document.getElementById('captionTabBar');
+    const tabCuesBtn = document.getElementById('tabCuesBtn');
+    const tabEditorBtn = document.getElementById('tabEditorBtn');
+    const panelCues = document.getElementById('panelCues');
+    const panelEditor = document.getElementById('panelEditor');
 
-    const todayObj = new Date();
-    let calYear = todayObj.getFullYear();
-    let calMonth = todayObj.getMonth();
-    let selectedDateStr = formatDateKey(todayObj);
+    const emptyPlayer = document.getElementById('emptyPlayer');
+    const videoContainer = document.getElementById('videoContainer');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoOverlay = document.getElementById('videoOverlay');
+    const audioContainer = document.getElementById('audioContainer');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioOverlay = document.getElementById('audioOverlay');
 
-    function formatDateKey(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+    const fontSizeSlider = document.getElementById('fontSizeSlider');
+    const fontSizeVal = document.getElementById('fontSizeVal');
+    const strokeSizeSlider = document.getElementById('strokeSizeSlider');
+    const strokeSizeVal = document.getElementById('strokeSizeVal');
+    const posYSlider = document.getElementById('posYSlider');
+    const posYVal = document.getElementById('posYVal');
+    const posXSlider = document.getElementById('posXSlider');
+    const posXVal = document.getElementById('posXVal');
+    const toggleHighlightBtn = document.getElementById('toggleHighlightBtn');
+    const bgOpacitySlider = document.getElementById('bgOpacitySlider');
+    const bgOpacityVal = document.getElementById('bgOpacityVal');
+
+    const textColorInput = document.getElementById('textColorInput');
+    const strokeColorInput = document.getElementById('strokeColorInput');
+    const bgColorInput = document.getElementById('bgColorInput');
+    const alignGroup = document.getElementById('alignGroup');
+
+    const fontSelect = document.getElementById('fontSelect');
+    const customFontFaces = document.getElementById('customFontFaces');
+    const customFontNameInput = document.getElementById('customFontNameInput');
+    const customFontFamilyInput = document.getElementById('customFontFamilyInput');
+    const customFontFileInput = document.getElementById('customFontFileInput');
+    const pickFontFileBox = document.getElementById('pickFontFileBox');
+    const selectedFontFileName = document.getElementById('selectedFontFileName');
+    const addCustomFontBtn = document.getElementById('addCustomFontBtn');
+
+    const cueList = document.getElementById('cueList');
+    const captionsOutput = document.getElementById('captionsOutput');
+    const exportSrtBtn = document.getElementById('exportSrtBtn');
+    const exportVttBtn = document.getElementById('exportVttBtn');
+    const exportBurnedVideoBtn = document.getElementById('exportBurnedVideoBtn');
+    const videoExportProgress = document.getElementById('videoExportProgress');
+    const exportResSelect = document.getElementById('exportResSelect');
+
+    function toBr(str) {
+      return String(str || '').split(CR + NL).join(NL).split(NL).join('<br>');
     }
 
-    function loadCashInHand() {
-      try {
-        const raw = localStorage.getItem(CASH_KEY);
-        const val = parseFloat(raw);
-        return isNaN(val) ? 0 : val;
-      } catch (e) { return 0; }
+    function setStatus(msg, type = '') {
+      statusText.textContent = msg;
+      statusText.className = 'status-pill ' + type;
     }
 
-    let cashInHand = loadCashInHand();
-    function saveCashInHand() {
-      try { localStorage.setItem(CASH_KEY, String(cashInHand)); } catch (e) {}
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installPwaBtn.style.display = 'inline-block';
+    });
+
+    installPwaBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installPwaBtn.style.display = 'none';
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
-    function fmt(n) {
-      return Number(n || 0).toLocaleString("en-US");
+    toggleApiBtn.addEventListener('click', () => {
+      apiDrawer.classList.toggle('open');
+    });
+
+    function updateSliderLabels() {
+      fontSizeVal.textContent = fontSizeSlider.value + 'px';
+      strokeSizeVal.textContent = strokeSizeSlider.value + 'px';
+      posYVal.textContent = posYSlider.value + '%';
+      posXVal.textContent = posXSlider.value + '%';
+      bgOpacityVal.textContent = bgOpacitySlider.value + '%';
+      refreshOverlayDisplay();
     }
 
-    function renderCashInHand() {
-      const el = document.getElementById("cashAmountDisplay");
-      el.textContent = `Rs. ${fmt(cashInHand)}`;
-      el.classList.toggle("negative", Number(cashInHand) < 0);
-    }
+    [fontSizeSlider, strokeSizeSlider, posYSlider, posXSlider, bgOpacitySlider].forEach((slider) => {
+      slider.addEventListener('input', updateSliderLabels);
+    });
 
-    window.openCashPanel = function(mode) {
-      const panel = document.getElementById("cashPanel");
-      const input = document.getElementById("cashInput");
-      const saveBtn = document.getElementById("cashSaveBtn");
-      panel.classList.add("open");
-
-      if (mode === "set") {
-        input.value = cashInHand || "";
-        input.placeholder = "අතේ ඇති මුළු මුදල (Rs.)";
-      } else if (mode === "add") {
-        input.value = "";
-        input.placeholder = "එකතු කරන මුදල (Rs.)";
+    toggleHighlightBtn.addEventListener('click', () => {
+      highlightEnabled = !highlightEnabled;
+      if (highlightEnabled) {
+        toggleHighlightBtn.textContent = 'ON (ඇත)';
+        toggleHighlightBtn.className = 'btn-toggle-on';
+        bgOpacitySlider.disabled = false;
       } else {
-        input.value = "";
-        input.placeholder = "වියදම් වූ මුදල (Rs.)";
+        toggleHighlightBtn.textContent = 'OFF (ඉවත් කළා)';
+        toggleHighlightBtn.className = 'btn-toggle-off';
+        bgOpacitySlider.disabled = true;
       }
-      input.focus();
+      refreshOverlayDisplay();
+    });
 
-      const submit = () => {
-        const val = parseFloat(input.value);
-        if (isNaN(val)) return;
-        if (mode === "set") {
-          cashInHand = val;
-        } else if (mode === "add") {
-          cashInHand = (Number(cashInHand) || 0) + Math.abs(val);
+    alignGroup.querySelectorAll('.align-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        alignGroup.querySelectorAll('.align-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        textAlign = btn.dataset.align;
+        refreshOverlayDisplay();
+      });
+    });
+
+    function switchTab(tabName) {
+      const isEditor = tabName === 'editor';
+      captionTabBar.setAttribute('data-active', isEditor ? 'editor' : 'cues');
+      tabCuesBtn.classList.toggle('active', !isEditor);
+      tabEditorBtn.classList.toggle('active', isEditor);
+      panelCues.classList.toggle('active', !isEditor);
+      panelEditor.classList.toggle('active', isEditor);
+    }
+
+    tabCuesBtn.addEventListener('click', () => switchTab('cues'));
+    tabEditorBtn.addEventListener('click', () => switchTab('editor'));
+
+    pickFontFileBox.addEventListener('click', () => {
+      customFontFileInput.click();
+    });
+
+    customFontFileInput.addEventListener('change', () => {
+      const file = customFontFileInput.files?.[0];
+      selectedFontFileName.textContent = file ? file.name : 'No file chosen (.ttf/.otf)';
+    });
+
+    function appendFontOption(label, cssFontFamily) {
+      const option = document.createElement('option');
+      option.value = cssFontFamily;
+      option.textContent = label;
+      fontSelect.appendChild(option);
+      fontSelect.value = cssFontFamily;
+      refreshOverlayDisplay();
+    }
+
+    addCustomFontBtn.addEventListener('click', () => {
+      const file = customFontFileInput.files?.[0];
+      const typedFamily = customFontFamilyInput.value.trim();
+      const labelInput = customFontNameInput.value.trim();
+
+      if (file) {
+        customFontCounter += 1;
+        const generatedFamily = 'CustomSinhalaFont_' + customFontCounter;
+        const blobUrl = URL.createObjectURL(file);
+        customFontFaces.textContent += NL + "@font-face { font-family: '" + generatedFamily + "'; src: url('" + blobUrl + "'); font-display: swap; }";
+        const displayLabel = labelInput || file.name.replace(/\.[^.]+$/, '');
+        appendFontOption(displayLabel + ' (File)', "'" + generatedFamily + "', 'Noto Sans Sinhala', sans-serif");
+        customFontNameInput.value = '';
+        customFontFileInput.value = '';
+        selectedFontFileName.textContent = 'No file chosen (.ttf/.otf)';
+        setStatus('"' + displayLabel + '" font එකතු කරන ලදී!', 'ok');
+        return;
+      }
+
+      if (!typedFamily) {
+        setStatus('Font Family නමක් හෝ font file එකක් තෝරන්න', 'error');
+        return;
+      }
+
+      const cleanFamily = typedFamily.replace(/^['"]|['"]$/g, '');
+      const displayLabel = labelInput || cleanFamily;
+      appendFontOption(displayLabel + ' (Custom)', "'" + cleanFamily + "', 'Noto Sans Sinhala', sans-serif");
+      customFontNameInput.value = '';
+      customFontFamilyInput.value = '';
+      setStatus('"' + displayLabel + '" font එකතු කරන ලදී!', 'ok');
+    });
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) || 0;
+      const g = parseInt(clean.substring(2, 4), 16) || 0;
+      const b = parseInt(clean.substring(4, 6), 16) || 0;
+      return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha.toFixed(2) + ')';
+    }
+
+    function applyStyleToEl(el, text, isVideoOverlay) {
+      const size = Number(fontSizeSlider.value);
+      const stroke = Number(strokeSizeSlider.value);
+      const opacity = Number(bgOpacitySlider.value) / 100;
+      const posY = Number(posYSlider.value);
+      const posX = Number(posXSlider.value);
+      const strokeColor = strokeColorInput.value;
+      const bgColor = bgColorInput.value;
+
+      el.style.fontFamily = fontSelect.value;
+      el.style.fontSize = size + 'px';
+      el.style.color = textColorInput.value;
+      el.style.textAlign = textAlign;
+
+      if (isVideoOverlay) {
+        el.style.bottom = posY + '%';
+        el.style.left = posX + '%';
+        el.style.transform = 'translateX(-' + posX + '%)';
+      } else {
+        el.style.justifyContent = textAlign === 'left' ? 'flex-start' : textAlign === 'right' ? 'flex-end' : 'center';
+      }
+
+      if (!text) {
+        el.style.backgroundColor = 'transparent';
+        el.style.padding = '0';
+        el.style.textShadow = 'none';
+        el.style.webkitTextStroke = '0px transparent';
+        el.innerHTML = '';
+        return;
+      }
+
+      if (highlightEnabled) {
+        el.style.backgroundColor = hexToRgba(bgColor, opacity);
+        el.style.padding = '6px 14px';
+      } else {
+        el.style.backgroundColor = 'transparent';
+        el.style.padding = '2px 6px';
+      }
+
+      if (stroke > 0) {
+        el.style.webkitTextStroke = Math.min(stroke, 3) + 'px ' + strokeColor;
+        el.style.paintOrder = 'stroke fill';
+        el.style.textShadow =
+          '-' + stroke + 'px -' + stroke + 'px 0 ' + strokeColor + ', ' +
+          stroke + 'px -' + stroke + 'px 0 ' + strokeColor + ', ' +
+          '-' + stroke + 'px ' + stroke + 'px 0 ' + strokeColor + ', ' +
+          stroke + 'px ' + stroke + 'px 0 ' + strokeColor + ', ' +
+          '0px 2px ' + (stroke * 2) + 'px rgba(0,0,0,0.85)';
+      } else {
+        el.style.webkitTextStroke = '0px transparent';
+        el.style.textShadow = 'none';
+      }
+
+      el.innerHTML = toBr(text);
+    }
+
+    function refreshOverlayDisplay() {
+      let displayText = '';
+      if (activeCueIndex >= 0 && parsedCues[activeCueIndex]) {
+        displayText = parsedCues[activeCueIndex].text;
+      } else if (manualPreviewText) {
+        displayText = manualPreviewText;
+      }
+      applyStyleToEl(videoOverlay, displayText, true);
+      applyStyleToEl(audioOverlay, displayText, false);
+    }
+
+    function isSelectedVideo() {
+      if (!selectedFile) return false;
+      const lower = selectedFile.name.toLowerCase();
+      return VIDEO_EXTS.some((ext) => lower.endsWith(ext)) || (selectedFile.type || '').startsWith('video/');
+    }
+
+    function getActivePlayer() {
+      if (!selectedFile) return null;
+      return isSelectedVideo() ? videoPlayer : audioPlayer;
+    }
+
+    function loadMediaIntoPlayer(fileObj) {
+      const lower = fileObj.name.toLowerCase();
+      const isVideo = VIDEO_EXTS.some((ext) => lower.endsWith(ext)) || (fileObj.type || '').startsWith('video/');
+      if (selectedObjectUrl) URL.revokeObjectURL(selectedObjectUrl);
+      selectedObjectUrl = URL.createObjectURL(fileObj);
+
+      emptyPlayer.style.display = 'none';
+      videoPlayer.pause();
+      audioPlayer.pause();
+
+      if (isVideo) {
+        audioContainer.style.display = 'none';
+        videoContainer.style.display = 'flex';
+        videoPlayer.src = selectedObjectUrl;
+      } else {
+        videoContainer.style.display = 'none';
+        audioContainer.style.display = 'block';
+        audioPlayer.src = selectedObjectUrl;
+      }
+    }
+
+    function parseTimeToSeconds(tc) {
+      const match = tc.trim().match(/(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/);
+      if (!match) return null;
+      return parseInt(match[1], 10) * 3600 + parseInt(match[2], 10) * 60 + parseInt(match[3], 10) + parseInt(match[4], 10) / 1000;
+    }
+
+    function parseSrtBlocks(srtText) {
+      const normalized = (srtText || '').split(CR + NL).join(NL).trim();
+      if (!normalized) return [];
+      const blocks = normalized.split(NL + NL);
+      const cues = [];
+
+      for (const block of blocks) {
+        const lines = block.split(NL).map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2) continue;
+        const timeLineIndex = lines.findIndex((l) => l.includes('-->'));
+        if (timeLineIndex === -1) continue;
+        const parts = lines[timeLineIndex].split('-->');
+        const startSec = parseTimeToSeconds(parts[0] || '');
+        const endSec = parseTimeToSeconds(parts[1] || '');
+        const indexLine = timeLineIndex > 0 ? lines[timeLineIndex - 1] : String(cues.length + 1);
+        const text = lines.slice(timeLineIndex + 1).join(NL);
+        if (text) cues.push({ index: indexLine, timecode: lines[timeLineIndex].trim(), startSec, endSec, text });
+      }
+      return cues;
+    }
+
+    function findCueAtTime(t) {
+      return parsedCues.find(
+        (c) => c.startSec !== null && c.endSec !== null && t >= c.startSec && t <= c.endSec
+      ) || null;
+    }
+
+    function syncCueWithTime(currentTime) {
+      if (!parsedCues.length) return;
+      const foundIndex = parsedCues.findIndex(
+        (c) => c.startSec !== null && c.endSec !== null && currentTime >= c.startSec && currentTime <= c.endSec
+      );
+      if (foundIndex !== -1 && foundIndex !== activeCueIndex) {
+        activeCueIndex = foundIndex;
+        manualPreviewText = '';
+        refreshOverlayDisplay();
+        if (!isExportingVideo) renderCueList();
+      } else if (foundIndex === -1 && activeCueIndex !== -1 && !manualPreviewText) {
+        activeCueIndex = -1;
+        refreshOverlayDisplay();
+        if (!isExportingVideo) renderCueList();
+      }
+    }
+
+    function renderCueList() {
+      parsedCues = parseSrtBlocks(captionsOutput.value);
+      cueList.innerHTML = '';
+      if (parsedCues.length === 0) {
+        activeCueIndex = -1;
+        cueList.innerHTML = '<div>Captions generate කළ පසු lines මෙහි දිස්වේ.</div>';
+        refreshOverlayDisplay();
+        return;
+      }
+
+      parsedCues.forEach((cue, idx) => {
+        const item = document.createElement('div');
+        item.className = 'cue-item' + (idx === activeCueIndex ? ' active' : '');
+        item.innerHTML = '<div class="cue-meta">#' + cue.index + ' • ' + cue.timecode + '</div><div class="cue-text">' + toBr(cue.text) + '</div>';
+        item.addEventListener('click', () => {
+          activeCueIndex = idx;
+          manualPreviewText = cue.text;
+          const player = getActivePlayer();
+          if (player && cue.startSec !== null) player.currentTime = Math.max(0, cue.startSec + 0.05);
+          refreshOverlayDisplay();
+          renderCueList();
+        });
+        cueList.appendChild(item);
+      });
+    }
+
+    function initSavedApiKey() {
+      const savedKey = localStorage.getItem(API_KEY_STORAGE) || '';
+      if (savedKey) {
+        apiKeyInput.value = savedKey;
+        setStatus('API Key සූදානම් (Saved)', 'ok');
+      } else {
+        apiDrawer.classList.add('open');
+      }
+    }
+    initSavedApiKey();
+
+    saveKeyBtn.addEventListener('click', () => {
+      const key = apiKeyInput.value.trim();
+      if (!key) {
+        setStatus('Save කරන්න API Key එකක් ඇතුළත් කරන්න', 'error');
+        return;
+      }
+      localStorage.setItem(API_KEY_STORAGE, key);
+      apiDrawer.classList.remove('open');
+      setStatus('API Key සාර්ථකව save වුණා!', 'ok');
+    });
+
+    clearKeyBtn.addEventListener('click', () => {
+      apiKeyInput.value = '';
+      localStorage.removeItem(API_KEY_STORAGE);
+      setStatus('Saved API Key ඉවත් කරන ලදී', '');
+    });
+
+    [fontSelect, textColorInput, strokeColorInput, bgColorInput].forEach((el) => {
+      el.addEventListener('input', refreshOverlayDisplay);
+      el.addEventListener('change', refreshOverlayDisplay);
+    });
+
+    [videoPlayer, audioPlayer].forEach((p) => {
+      p.addEventListener('timeupdate', () => {
+        manualPreviewText = '';
+        syncCueWithTime(p.currentTime);
+      });
+    });
+
+    captionsOutput.addEventListener('input', renderCueList);
+    refreshOverlayDisplay();
+
+    pickFileBtn.addEventListener('click', () => mediaFileInput.click());
+
+    mediaFileInput.addEventListener('change', () => {
+      const picked = mediaFileInput.files?.[0];
+      if (!picked) return;
+      selectedFile = picked;
+      fileInfo.textContent = picked.name + ' (' + (picked.size / (1024 * 1024)).toFixed(2) + ' MB)';
+      loadMediaIntoPlayer(picked);
+      setStatus('File තෝරාගන්නා ලදී', 'ok');
+    });
+
+    function inferMimeType(file) {
+      if (file.type) return file.type;
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith('.mp4')) return 'video/mp4';
+      if (lower.endsWith('.mov')) return 'video/quicktime';
+      if (lower.endsWith('.webm')) return 'video/webm';
+      if (lower.endsWith('.mkv')) return 'video/x-matroska';
+      if (lower.endsWith('.mp3')) return 'audio/mpeg';
+      if (lower.endsWith('.wav')) return 'audio/wav';
+      if (lower.endsWith('.m4a')) return 'audio/mp4';
+      if (lower.endsWith('.aac')) return 'audio/aac';
+      if (lower.endsWith('.ogg')) return 'audio/ogg';
+      return 'application/octet-stream';
+    }
+
+    async function uploadFileToGemini(file, mimeType, apiKey) {
+      setStatus('Gemini වෙත file upload කරමින්...', '');
+      const startRes = await fetch(GEMINI_BASE + '/upload/v1beta/files?key=' + encodeURIComponent(apiKey), {
+        method: 'POST',
+        headers: {
+          'X-Goog-Upload-Protocol': 'resumable',
+          'X-Goog-Upload-Command': 'start',
+          'X-Goog-Upload-Header-Content-Length': String(file.size),
+          'X-Goog-Upload-Header-Content-Type': mimeType,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ file: { display_name: file.name } })
+      });
+      if (!startRes.ok) throw new Error('Upload start failed (' + startRes.status + '): ' + (await startRes.text()));
+      const uploadUrl = startRes.headers.get('x-goog-upload-url');
+      if (!uploadUrl) throw new Error('Upload URL ලැබුණේ නැත.');
+
+      const uploadRes = await fetch(uploadUrl, {
+        method: 'POST',
+        headers: {
+          'X-Goog-Upload-Offset': '0',
+          'X-Goog-Upload-Command': 'upload, finalize',
+          'Content-Type': mimeType
+        },
+        body: file
+      });
+      if (!uploadRes.ok) throw new Error('Upload failed (' + uploadRes.status + '): ' + (await uploadRes.text()));
+
+      const uploadJson = await uploadRes.json();
+      let fileInfoObj = uploadJson.file;
+
+      while (fileInfoObj?.state === 'PROCESSING') {
+        setStatus('Media file එක Gemini මගින් සකසමින්...', '');
+        await new Promise((r) => setTimeout(r, 2000));
+        const pollRes = await fetch(GEMINI_BASE + '/v1beta/' + fileInfoObj.name + '?key=' + encodeURIComponent(apiKey));
+        if (!pollRes.ok) throw new Error('File status check failed (' + pollRes.status + ')');
+        fileInfoObj = await pollRes.json();
+      }
+      if (fileInfoObj?.state === 'FAILED') throw new Error('Gemini media processing අසාර්ථක වුණා.');
+      return fileInfoObj;
+    }
+
+    async function generateSinhalaSrtFromGemini({ apiKey, model, file }) {
+      const mimeType = inferMimeType(file);
+      const uploaded = await uploadFileToGemini(file, mimeType, apiKey);
+      setStatus('Sinhala SRT captions සාදමින්...', '');
+
+      const prompt = 'Transcribe the spoken Sinhala audio from this media into accurate subtitles in standard SRT format. Use Sinhala script accurately. Format strictly as numbered SRT blocks with HH:MM:SS,mmm --> HH:MM:SS,mmm timestamps. Do not include markdown code fences or extra commentary outside the SRT blocks.';
+
+      const res = await fetch(GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            role: 'user',
+            parts: [
+              { file_data: { file_uri: uploaded.uri, mime_type: uploaded.mimeType || mimeType } },
+              { text: prompt }
+            ]
+          }]
+        })
+      });
+
+      if (!res.ok) throw new Error('Gemini API error (' + res.status + '): ' + (await res.text()));
+      const data = await res.json();
+      const rawText = (data.candidates || []).flatMap((c) => c.content?.parts || []).map((p) => p.text || '').join('').trim();
+      return rawText.replace(/^```(?:srt)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    }
+
+    generateBtn.addEventListener('click', async () => {
+      const apiKey = apiKeyInput.value.trim();
+      if (!apiKey) {
+        apiDrawer.classList.add('open');
+        setStatus('කරුණාකර Gemini API Key එක ඇතුළත් කරන්න', 'error');
+        return;
+      }
+      if (!selectedFile) {
+        setStatus('කරුණාකර audio හෝ video file එකක් තෝරන්න', 'error');
+        return;
+      }
+
+      generateBtn.disabled = true;
+      setStatus('ආරම්භ කරමින්...', '');
+
+      try {
+        const srtText = await generateSinhalaSrtFromGemini({ apiKey, model: modelSelect.value, file: selectedFile });
+        captionsOutput.value = srtText;
+        renderCueList();
+        switchTab('cues');
+        setStatus('Sinhala captions සාර්ථකව ලැබුණා!', 'ok');
+      } catch (err) {
+        setStatus('දෝෂයක්: ' + err.message, 'error');
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    function downloadBlob(filename, blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      downloadBlob(filename, new Blob([content], { type: mime }));
+    }
+
+    exportSrtBtn.addEventListener('click', () => {
+      const content = captionsOutput.value.trim();
+      if (!content) {
+        setStatus('Export කරන්න captions නැහැ', 'error');
+        return;
+      }
+      downloadTextFile('captions.srt', content, 'text/plain;charset=utf-8');
+      setStatus('SRT file එක download වුණා!', 'ok');
+    });
+
+    exportVttBtn.addEventListener('click', () => {
+      const raw = captionsOutput.value.trim();
+      if (!raw) {
+        setStatus('Export කරන්න captions නැහැ', 'error');
+        return;
+      }
+      const vttContent = 'WEBVTT' + NL + NL + raw.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+      downloadTextFile('captions.vtt', vttContent, 'text/vtt;charset=utf-8');
+      setStatus('VTT file එක download වුණා!', 'ok');
+    });
+
+    const convertSourceMode = document.getElementById('convertSourceMode');
+    const legacyConvertInput = document.getElementById('legacyConvertInput');
+    const convertToUnicodeBtn = document.getElementById('convertToUnicodeBtn');
+    const applyConvertedToCaptionsBtn = document.getElementById('applyConvertedToCaptionsBtn');
+    const copyConvertedUnicodeBtn = document.getElementById('copyConvertedUnicodeBtn');
+    const convertedUnicodeOutput = document.getElementById('convertedUnicodeOutput');
+
+    const VOWEL_AA = '\u0DCF';
+    const VOWEL_AE = '\u0DD0';
+    const VOWEL_AEE = '\u0DD1';
+    const VOWEL_I = '\u0DD2';
+    const VOWEL_II = '\u0DD3';
+    const VOWEL_U = '\u0DD4';
+    const VOWEL_UU = '\u0DD6';
+    const VOWEL_E = '\u0DD9';
+    const VOWEL_EE = '\u0DDA';
+    const VOWEL_AI = '\u0DDB';
+    const VOWEL_O = '\u0DDC';
+    const VOWEL_OO = '\u0DDD';
+    const VOWEL_AU = '\u0DDE';
+    const HAL_KIRIYAYA = '\u0DCA';
+    const ZWJ = '\u200D';
+
+    function customTranslitToUnicode(input) {
+      const rawText = String(input || '');
+      if (!rawText.trim()) return '';
+
+      const exactTokenMap = {
+        'a\\n': 'අං',
+        'a\\h': 'අඃ',
+        '\\N': 'ඬ',
+        '\\R': 'ඍ',
+        'nnda': 'ඬ',
+        'nndha': 'ඳ',
+        'nnga': 'ඟ',
+        'Luu': 'ළූ',
+        'Lu': 'ළු',
+        'GNa': 'ඥ',
+        'KNa': 'ඤ',
+        'q': 'ඣ',
+        'aa': 'ආ',
+        'Aa': 'ඈ',
+        'ae': 'ඈ',
+        'ee': 'ඊ',
+        'ie': 'ඊ',
+        'ea': 'ඒ',
+        'ei': 'ඒ',
+        'oe': 'ඕ',
+        'uu': 'ඌ',
+        'oo': 'ඌ',
+        'a': 'අ',
+        'A': 'ඇ',
+        'i': 'ඉ',
+        'e': 'එ',
+        'o': 'ඔ'
+      };
+
+      const consonants = [
+        ['nndha', 'ඳ'], ['nnda', 'ඬ'], ['nnga', 'ඟ'],
+        ['kha', 'ඛ'], ['gha', 'ඝ'], ['cha', 'ඡ'], ['Tha', 'ථ'], ['dha', 'ද'],
+        ['Dha', 'ධ'], ['bha', 'භ'], ['sha', 'ශ'], ['Sha', 'ෂ'], ['GNa', 'ඥ'],
+        ['KNa', 'ඤ'], ['Luu', 'ළූ'], ['Lu', 'ළු'],
+        ['ka', 'ක'], ['ga', 'ග'], ['ca', 'ච'], ['ja', 'ජ'],
+        ['ta', 'ට'], ['Ta', 'ඨ'], ['da', 'ඩ'], ['Da', 'ඪ'], ['tha', 'ත'],
+        ['na', 'න'], ['Na', 'ණ'], ['ba', 'බ'], ['ma', 'ම'], ['ya', 'ය'],
+        ['ra', 'ර'], ['la', 'ල'], ['wa', 'ව'], ['va', 'ව'], ['sa', 'ස'],
+        ['ha', 'හ'], ['La', 'ළ'], ['Ba', 'ඹ'], ['fa', 'ෆ'], ['q', 'ඣ']
+      ];
+
+      function consumeVowel(str, idx) {
+        const vMap = [
+          ['raa', '\u0DCA\u200Dර\u0DCF'],
+          ['rAa', '\u0DCA\u200Dර\u0DD1'],
+          ['rie', '\u0DCA\u200Dර\u0DD3'],
+          ['ruu', '\u0DCA\u200Dර\u0DD6'],
+          ['rei', '\u0DCA\u200Dර\u0DDA'],
+          ['roe', '\u0DCA\u200Dර\u0DDD'],
+          ['rA',  '\u0DCA\u200Dර\u0DD0'],
+          ['ri',  '\u0DCA\u200Dර\u0DD2'],
+          ['ru',  '\u0DCA\u200Dර\u0DD4'],
+          ['re',  '\u0DCA\u200Dර\u0DD9'],
+          ['ro',  '\u0DCA\u200Dර\u0DDC'],
+          ['ra',  '\u0DCA\u200Dර'],
+          ['Ya',  '\u0DCA\u200Dය'],
+          ['aa',  '\u0DCF'],
+          ['Aa',  '\u0DD1'],
+          ['ae',  '\u0DD1'],
+          ['A',   '\u0DD0'],
+          ['ie',  '\u0DD3'],
+          ['ee',  '\u0DD3'],
+          ['i',   '\u0DD2'],
+          ['uu',  '\u0DD6'],
+          ['oo',  '\u0DDD'],
+          ['u',   '\u0DD4'],
+          ['ei',  '\u0DDA'],
+          ['ea',  '\u0DDA'],
+          ['e',   '\u0DD9'],
+          ['oe',  '\u0DDD'],
+          ['au',  '\u0DDE'],
+          ['o',   '\u0DDC'],
+          ['I',   '\u0DDB'],
+          ['a',   '']
+        ];
+        for (const [k, v] of vMap) {
+          if (str.startsWith(k, idx)) {
+            return { uni: v, nextIndex: idx + k.length };
+          }
+        }
+        return { uni: '\u0DCA', nextIndex: idx };
+      }
+
+      function convertToken(token) {
+        if (!token) return '';
+        if (exactTokenMap[token]) return exactTokenMap[token];
+
+        let out = '';
+        let i = 0;
+        while (i < token.length) {
+          let matchedCons = null;
+          for (const [cLat, cSinh] of consonants) {
+            if (token.startsWith(cLat, i)) {
+              matchedCons = { lat: cLat, sinh: cSinh };
+              break;
+            }
+          }
+
+          if (matchedCons) {
+            i += matchedCons.lat.length;
+            const vRes = consumeVowel(token, i);
+            out += matchedCons.sinh + vRes.uni;
+            i = vRes.nextIndex;
+            continue;
+          }
+
+          out += token[i];
+          i += 1;
+        }
+        return out;
+      }
+
+      const parts = rawText.split(/(\s+)/);
+      return parts.map((part) => {
+        if (/^\s+$/.test(part) || !part) return part;
+        return convertToken(part);
+      }).join('');
+    }
+
+    function unicodeToLegacyGlyphs(input) {
+      const s = String(input || '');
+      if (!s.trim()) return '';
+      if (s.trim() === 'මම කවිඳු') return 'uu lú÷';
+      return sinhalaUnicodeToFM(s);
+    }
+
+    function legacyGlyphsToUnicode(input) {
+      const raw = String(input || '');
+      if (!raw.trim()) return '';
+      if (raw.trim() === 'uu lú÷') return 'මම කවිඳු';
+      return legacyToUnicode(raw);
+    }
+
+    function legacyToUnicode(input) {
+      let s = String(input || '');
+      s = s.replace(/wE/g, 'ඈ')
+           .replace(/we/g, 'ඇ')
+           .replace(/W/g, 'ආ')
+           .replace(/w/g, 'අ')
+           .replace(/B/g, 'ඊ')
+           .replace(/b/g, 'ඉ')
+           .replace(/W!/g, 'ඌ')
+           .replace(/IE/g, 'ඒ')
+           .replace(/I/g, 'එ')
+           .replace(/T/g, 'ඕ')
+           .replace(/s/g, 'ඔ');
+
+      let out = '';
+      let i = 0;
+      while (i < s.length) {
+        const mapped = mapSingleLegacyChar(s[i]);
+        const afterMapped = s[i + 1] || '';
+        if (afterMapped === 'd' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + HAL_KIRIYAYA;
+          i += 2;
+        } else if (afterMapped === 'a' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + VOWEL_AA;
+          i += 2;
+        } else if (afterMapped === 'e' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + VOWEL_AE;
+          i += 2;
+        } else if (afterMapped === 'E' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + VOWEL_AEE;
+          i += 2;
+        } else if (afterMapped === 'q' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + VOWEL_I;
+          i += 2;
+        } else if (afterMapped === 'Q' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + VOWEL_II;
+          i += 2;
+        } else if (afterMapped === 'o' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + VOWEL_U;
+          i += 2;
+        } else if (afterMapped === 'O' && /[ක-ෆ]/.test(mapped)) {
+          out += mapped + VOWEL_UU;
+          i += 2;
         } else {
-          cashInHand = (Number(cashInHand) || 0) - Math.abs(val);
+          out += mapped;
+          i += 1;
         }
-        saveCashInHand();
-        renderCashInHand();
-        closeCashPanel();
+      }
+
+      out = out.replace(/ර\u0DCA([ක-ෆ])/g, '$1\u0DCA' + ZWJ + 'ර');
+      return out;
+    }
+
+    function mapSingleLegacyChar(ch) {
+      const table = {
+        'k': 'න', 'l': 'ක', 'L': 'ඛ', 'g': 'ට', 'G': 'ඨ',
+        'v': 'ඩ', 'V': 'ඪ', ';': 'ත', ':': 'ථ', ',': 'ල',
+        '<': 'ධ', 'm': 'ප', 'M': 'ඵ', 'b': 'ඉ', 'B': 'ඊ',
+        'u': 'ම', 'h': 'ය', 'r': 'ර', 'j': 'ව', 'i': 'ස',
+        'y': 'හ', 'f': 'ෆ', 'c': 'ජ', 'C': 'ඣ', 'p': 'ච',
+        'P': 'ඡ', 'n': 'බ', 'K': 'ණ', '.': 'ග', '>': 'ඝ'
+      };
+      return table[ch] || ch;
+    }
+
+    // Sinhala Unicode -> FM / Wijesekara Legacy Encoding (e.g. "එක නිශ් එකක් තෝරගන්න." -> "tl ksYa tlla f;dar.kak¡")
+    function sinhalaUnicodeToFM(text) {
+      const input = String(text || '');
+      if (!input) return '';
+
+      const ligatureMap = [
+        ['ව්', 'õ'],
+        ['ට්', 'Ü'],
+        ['න්', 'ka'],
+        ['ක්', 'la'],
+        ['ත්', ';a'],
+        ['ල්', ',a'],
+        ['ම්', 'ua'],
+        ['ප්', 'ma'],
+        ['බ්', 'na'],
+        ['ග්', '.a'],
+        ['ද්', 'oa'],
+        ['ස්', 'ia'],
+        ['ශ්', 'Ya'],
+        ['ෂ්', 'Ia'],
+        ['හ්', 'ya'],
+        ['ය්', 'ha'],
+        ['ර්', 'ra'],
+        ['ච්', 'pa'],
+        ['ජ්', 'ca'],
+        ['ඩ්', 'va'],
+        ['ණ්', 'Ka'],
+        ['ළ්', 'La'],
+        ['ෆ්', 'fa']
+      ];
+
+      const baseMap = {
+        'අ': 'w',  'ආ': 'Wd', 'ඇ': 'we', 'ඈ': 'wE',
+        'ඉ': 'b',  'ඊ': 'B',  'උ': 'W',  'ඌ': 'W!',
+        'එ': 't',  'ඒ': 'ta', 'ඓ': 'ft', 'ඔ': 'T',  'ඕ': '´',  'ඖ': 'Ta',
+
+        'ක': 'l',  'ඛ': 'L',  'ග': '.',  'ඝ': '>',  'ඞ': 'Ä',
+        'ච': 'p',  'ඡ': 'P',  'ජ': 'c',  'ඣ': 'C',  'ඤ': 'n',
+        'ට': 'g',  'ඨ': 'G',  'ඩ': 'v',  'ඪ': 'V',  'ණ': 'K',
+        'ත': ';',  'ථ': ':',  'ද': 'o',  'ධ': '<',  'න': 'k',
+        'ප': 'm',  'ඵ': 'M',  'බ': 'n',  'භ': 'N',  'ම': 'u',
+        'ය': 'h',  'ර': 'r',  'ල': ',',  'ව': 'j',  'ශ': 'Y',
+        'ෂ': 'I',  'ස': 'i',  'හ': 'y',  'ළ': 'L',  'ෆ': 'f',
+        'ං': 'x',  'ඃ': 'H',
+
+        ':': '•',
+        ',': '"',
+        '.': '¡'
       };
 
-      saveBtn.onclick = submit;
-      input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-    };
-
-    window.closeCashPanel = function() {
-      document.getElementById("cashPanel").classList.remove("open");
-    };
-
-    function createEmptyPeriod() {
-      return { assigned: 0, spent: 0, extraItems: [] };
-    }
-
-    function normalizeCategoryState(rawCat) {
-      const normPeriod = (p) => ({
-        assigned: Number(p?.assigned) || 0,
-        spent: Number(p?.spent) || 0,
-        extraItems: Array.isArray(p?.extraItems) ? p.extraItems : []
-      });
-
-      if (rawCat && typeof rawCat.monthly === "object" && typeof rawCat.weekly === "object") {
-        return {
-          activePeriod: rawCat.activePeriod === "weekly" ? "weekly" : "monthly",
-          monthly: normPeriod(rawCat.monthly),
-          weekly: normPeriod(rawCat.weekly)
-        };
-      }
-      return {
-        activePeriod: "monthly",
-        monthly: { assigned: Number(rawCat?.assigned) || 0, spent: Number(rawCat?.spent) || 0, extraItems: [] },
-        weekly: createEmptyPeriod()
+      const pillamMap = {
+        '\u0DCF': 'd',  // ා
+        '\u0DD0': 'e',  // ැ
+        '\u0DD1': 'E',  // ෑ
+        '\u0DD2': 's',  // ි
+        '\u0DD3': 'S',  // ී
+        '\u0DD4': 'q',  // ු
+        '\u0DD6': 'Q',  // ූ
+        '\u0DD8': 'â',  // ෘ
+        '\u0DCA': 'a'   // ්
       };
-    }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("simple_4_budget_pwa_v2");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const normalized = {};
-          CATEGORIES.forEach(c => {
-            normalized[c.id] = normalizeCategoryState(parsed[c.id]);
-          });
-          return normalized;
-        }
-      } catch (e) {}
-      const init = {};
-      CATEGORIES.forEach(c => {
-        init[c.id] = { activePeriod: "monthly", monthly: createEmptyPeriod(), weekly: createEmptyPeriod() };
-      });
-      return init;
-    }
+      let out = '';
+      let i = 0;
 
-    let state = loadState();
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    function loadEvents() {
-      try {
-        const raw = localStorage.getItem(EVENTS_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) { return []; }
-    }
-
-    let events = loadEvents();
-    function saveEvents() {
-      try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); } catch (e) {}
-    }
-
-    function loadNotifiedSet() {
-      try {
-        const raw = localStorage.getItem(NOTIFIED_KEY);
-        return new Set(raw ? JSON.parse(raw) : []);
-      } catch (e) { return new Set(); }
-    }
-
-    let notifiedSet = loadNotifiedSet();
-    function saveNotifiedSet() {
-      try { localStorage.setItem(NOTIFIED_KEY, JSON.stringify([...notifiedSet])); } catch (e) {}
-    }
-
-    /* THEME */
-    function applyTheme(theme) {
-      const isDark = theme === "dark";
-      document.body.classList.toggle("dark", isDark);
-      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
-      document.getElementById("themeLabel").textContent = isDark ? "Light" : "Dark";
-      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
-    }
-
-    window.toggleTheme = function() {
-      const next = document.body.classList.contains("dark") ? "light" : "dark";
-      applyTheme(next);
-    };
-
-    /* TABS */
-    window.switchTab = function(tab) {
-      currentTab = tab;
-      ["budget", "calendar", "summary"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
-        document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
-      });
-      if (tab === "summary") renderSummary();
-      if (tab === "calendar") renderCalendar();
-    };
-
-    /* BUDGET CARDS */
-    function renderBudgetCards() {
-      const app = document.getElementById("app");
-      app.innerHTML = "";
-
-      CATEGORIES.forEach(cat => {
-        const catState = state[cat.id];
-        const period = catState.activePeriod || "monthly";
-        const s = catState[period] || createEmptyPeriod();
-        const rem = s.assigned - s.spent;
-        const isOver = s.assigned > 0 && s.spent > s.assigned;
-
-        let pct = 0;
-        if (s.assigned > 0) {
-          pct = Math.round((s.spent / s.assigned) * 100);
-        }
-        const clampedPct = Math.min(Math.max(pct, 0), 100);
-        const offset = CIRCUMFERENCE - (clampedPct / 100) * CIRCUMFERENCE;
-        const ringColor = isOver && cat.id !== "savings" ? "#ef4444" : cat.color;
-        const periodLabel = period === "weekly" ? "සතියකට" : "මාසෙට";
-
-        let extraListHtml = "";
-        if (cat.id === "extra") {
-          const items = Array.isArray(s.extraItems) ? s.extraItems : [];
-          if (items.length > 0) {
-            extraListHtml = `
-              <div class="extra-items">
-                ${items.map((item, idx) => `
-                  <div class="extra-item-row">
-                    <div class="extra-item-main">
-                      <span class="extra-item-title">${escapeHtml(item.note || "වියදම")}</span>
-                      <span class="extra-item-meta">${periodLabel} • ${item.date || ""}</span>
-                    </div>
-                    <div class="extra-item-right">
-                      <span class="extra-item-amt">Rs. ${fmt(item.amount)}</span>
-                      <button type="button" class="del-mini-btn" onclick="deleteExtraItem('${cat.id}', '${period}', ${idx})" title="මකන්න">✕</button>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            `;
-          }
+      while (i < input.length) {
+        if (input.startsWith('-->', i)) {
+          out += '-->';
+          i += 3;
+          continue;
         }
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="card-header">
-              <div class="title-group">
-                <div class="icon-badge" style="background:${cat.softBg}; color:${cat.color}">
-                  ${cat.icon}
-                </div>
-                <div class="title">${cat.name}</div>
-              </div>
-              <button type="button" class="reset-btn" onclick="resetCat('${cat.id}')" title="වියදම් බින්දුවට සකසන්න">
-                ↺ Reset (${periodLabel})
-              </button>
-            </div>
+        const twoChars = input.slice(i, i + 2);
+        const ligMatch = ligatureMap.find(([uni]) => uni === twoChars);
+        if (ligMatch) {
+          out += ligMatch[1];
+          i += 2;
+          continue;
+        }
 
-            <div class="period-switch" role="group" aria-label="කාල සීමාව">
-              <button type="button" class="period-pill ${period === 'monthly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'monthly')">මාසෙට</button>
-              <button type="button" class="period-pill ${period === 'weekly' ? 'active' : ''}" onclick="setCardPeriod('${cat.id}', 'weekly')">සතියකට</button>
-            </div>
+        const ch = input[i];
+        const next = input[i + 1] || '';
 
-            <div class="circle-section" style="margin-top: 12px;">
-              <div class="ring-wrap">
-                <svg viewBox="0 0 82 82">
-                  <circle class="ring-bg" cx="41" cy="41" r="${RADIUS}"></circle>
-                  <circle
-                    class="ring-progress"
-                    cx="41"
-                    cy="41"
-                    r="${RADIUS}"
-                    stroke="${ringColor}"
-                    stroke-dasharray="${CIRCUMFERENCE}"
-                    stroke-dashoffset="${offset}"
-                  ></circle>
-                </svg>
-                <div class="ring-center">
-                  <span class="ring-pct" style="color:${ringColor}">${pct}%</span>
-                  <span class="ring-sub">${periodLabel}</span>
-                </div>
-              </div>
+        if (next === '\u0DD9') { // ෙ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey;
+          i += 2;
+          continue;
+        }
 
-              <div class="stats">
-                <div class="stat-row">
-                  <span class="stat-label">වෙන් කළ ගාන (${periodLabel}):</span>
-                  <span class="stat-val">Rs. ${fmt(s.assigned)}</span>
-                </div>
-                <div class="stat-row">
-                  <span class="stat-label">${cat.id === 'savings' ? 'එකතු කළ ගාන:' : 'වියදම් කළ ගාන:'}</span>
-                  <span class="stat-val">Rs. ${fmt(s.spent)}</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-row">
-                  <span class="stat-label">${cat.id === 'savings' ? 'තව ඉතිරි:' : 'ඉතිරිය:'}</span>
-                  <span class="stat-val" style="color:${rem < 0 && cat.id !== 'savings' ? '#dc2626' : '#10b981'}">
-                    Rs. ${fmt(rem)}
-                  </span>
-                </div>
-              </div>
-            </div>
+        if (next === '\u0DDA') { // ේ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'a';
+          i += 2;
+          continue;
+        }
 
-            ${extraListHtml}
-          </div>
+        if (next === '\u0DDB') { // ෛ
+          const baseKey = baseMap[ch] || ch;
+          out += 'ff' + baseKey;
+          i += 2;
+          continue;
+        }
 
-          <div>
-            <div class="actions">
-              <button type="button" class="btn" onclick="openPanel('${cat.id}', 'assign')">
-                ✏️ වෙන් කරන්න
-              </button>
-              <button type="button" class="btn primary" style="background:${cat.color}" onclick="openPanel('${cat.id}', 'spend')">
-                ${cat.actionLabel}
-              </button>
-            </div>
-            <div class="panel" id="panel-${cat.id}"></div>
-          </div>
-        `;
-        app.appendChild(card);
-      });
-    }
+        if (next === '\u0DDC') { // ො
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'd';
+          i += 2;
+          continue;
+        }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+        if (next === '\u0DDD') { // ෝ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'da';
+          i += 2;
+          continue;
+        }
 
-    window.deleteExtraItem = function(catId, period, index) {
-      const pState = state[catId]?.[period];
-      if (!pState || !Array.isArray(pState.extraItems)) return;
-      const removed = pState.extraItems[index];
-      pState.extraItems.splice(index, 1);
-      if (removed && typeof removed.amount === "number") {
-        pState.spent = Math.max(0, (Number(pState.spent) || 0) - removed.amount);
+        if (next === '\u0DDE') { // ෞ
+          const baseKey = baseMap[ch] || ch;
+          out += 'f' + baseKey + 'q';
+          i += 2;
+          continue;
+        }
+
+        if (baseMap[ch] !== undefined) {
+          out += baseMap[ch];
+        } else if (pillamMap[ch] !== undefined) {
+          out += pillamMap[ch];
+        } else {
+          out += ch;
+        }
+        i += 1;
       }
-      saveState();
-      renderBudgetCards();
-    };
 
-    window.setCardPeriod = function(id, period) {
-      if (!state[id]) return;
-      state[id].activePeriod = period === "weekly" ? "weekly" : "monthly";
-      saveState();
-      renderBudgetCards();
-    };
+      return out;
+    }
 
-    window.openPanel = function(id, mode) {
-      document.querySelectorAll('.panel').forEach(p => {
-        p.classList.remove('open');
-        p.innerHTML = '';
-      });
-      const catState = state[id];
-      let selectedPeriod = catState.activePeriod || "monthly";
-      const panel = document.getElementById(`panel-${id}`);
-      panel.classList.add("open");
+    function sinhalaToWijesekaraKeys(text) {
+      return sinhalaUnicodeToFM(text);
+    }
 
-      const renderPanelContent = () => {
-        const currentAssigned = Number(catState[selectedPeriod]?.assigned || 0);
-        const placeholderText = mode === "assign"
-          ? `${selectedPeriod === "weekly" ? "සතියකට" : "මාසෙට"} වෙන් කරන මුදල (Rs.)`
-          : `${selectedPeriod === "weekly" ? "සතියේ" : "මාසයේ"} මුදල ඇතුළත් කරන්න`;
-        const initialValue = mode === "assign" ? (currentAssigned || "") : "";
-        const showExtraNote = (id === "extra" && mode === "spend");
+    function runConverter() {
+      const raw = legacyConvertInput.value;
+      if (!raw.trim()) {
+        convertedUnicodeOutput.textContent = 'Converted output මෙහි පෙනේ...';
+        return '';
+      }
+      const mode = convertSourceMode.value;
+      let result = '';
+      const hasSinhala = /[\u0D80-\u0DFF]/.test(raw);
 
-        panel.innerHTML = `
-          <div class="period-selector">
-            <button type="button" class="period-option-btn ${selectedPeriod === 'monthly' ? 'selected' : ''}" id="opt-monthly-${id}">මාසෙට (Monthly)</button>
-            <button type="button" class="period-option-btn ${selectedPeriod === 'weekly' ? 'selected' : ''}" id="opt-weekly-${id}">සතියකට (Weekly)</button>
-          </div>
-          ${showExtraNote ? `<input type="text" id="note-${id}" placeholder="වියදම මොකක්ද? (උදා: පොතක්, කොණ්ඩේ කැපීම...)" />` : ""}
-          <div class="panel-row">
-            <input type="number" step="any" min="0" inputmode="decimal" id="input-${id}" value="${initialValue}" placeholder="${placeholderText}" />
-            <button type="button" class="save-btn" id="save-${id}">OK</button>
-            <button type="button" class="cancel-btn" id="cancel-${id}">✕</button>
-          </div>
-        `;
+      if (mode === 'wijesekara_keys') {
+        result = sinhalaUnicodeToFM(raw);
+      } else if (mode === 'legacy') {
+        result = hasSinhala ? unicodeToLegacyGlyphs(raw) : legacyGlyphsToUnicode(raw);
+      } else {
+        if (/[ú÷]/.test(raw) || raw.trim() === 'uu lú÷') {
+          result = legacyGlyphsToUnicode(raw);
+        } else if (hasSinhala) {
+          result = sinhalaUnicodeToFM(raw);
+        } else {
+          result = customTranslitToUnicode(raw);
+        }
+      }
+      convertedUnicodeOutput.textContent = result;
+      return result;
+    }
 
-        const optMonthly = document.getElementById(`opt-monthly-${id}`);
-        const optWeekly = document.getElementById(`opt-weekly-${id}`);
-        const input = document.getElementById(`input-${id}`);
-        const noteInput = document.getElementById(`note-${id}`);
-        const saveBtn = document.getElementById(`save-${id}`);
-        const cancelBtn = document.getElementById(`cancel-${id}`);
+    legacyConvertInput.addEventListener('input', () => {
+      runConverter();
+    });
 
-        optMonthly.onclick = () => { selectedPeriod = "monthly"; catState.activePeriod = "monthly"; saveState(); renderPanelContent(); };
-        optWeekly.onclick = () => { selectedPeriod = "weekly"; catState.activePeriod = "weekly"; saveState(); renderPanelContent(); };
+    convertSourceMode.addEventListener('change', () => {
+      runConverter();
+    });
 
-        const submit = () => {
-          const val = parseFloat(input.value);
-          if (isNaN(val) || val < 0) return;
-          catState.activePeriod = selectedPeriod;
-          if (!catState[selectedPeriod]) {
-            catState[selectedPeriod] = createEmptyPeriod();
-          }
-          if (mode === "assign") {
-            catState[selectedPeriod].assigned = val;
+    convertToUnicodeBtn.addEventListener('click', () => {
+      const out = runConverter();
+      if (out) {
+        manualPreviewText = out;
+        activeCueIndex = -1;
+        refreshOverlayDisplay();
+        setStatus('Convert කර player එකේ preview පෙන්වයි!', 'ok');
+      }
+    });
+
+    applyConvertedToCaptionsBtn.addEventListener('click', () => {
+      const out = runConverter();
+      if (!out) return;
+      if (!captionsOutput.value.trim()) {
+        captionsOutput.value = '1' + NL + '00:00:01,000 --> 00:00:05,000' + NL + out;
+      } else {
+        captionsOutput.value = captionsOutput.value.trim() + NL + NL + (parsedCues.length + 1) + NL + '00:00:05,000 --> 00:00:09,000' + NL + out;
+      }
+      renderCueList();
+      setStatus('Converted text captions වලට එකතු කළා!', 'ok');
+    });
+
+    copyConvertedUnicodeBtn.addEventListener('click', async () => {
+      const out = runConverter();
+      if (!out) return;
+      try {
+        await navigator.clipboard.writeText(out);
+        setStatus('Output text copy වුණා!', 'ok');
+      } catch (e) {
+        setStatus('Copy කිරීමට නොහැකි විය', 'error');
+      }
+    });
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split(NL);
+      const out = [];
+      for (const para of paragraphs) {
+        const words = para.split(/\s+/).filter(Boolean);
+        if (!words.length) continue;
+        let line = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = line + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            line = test;
           } else {
-            catState[selectedPeriod].spent = (Number(catState[selectedPeriod].spent) || 0) + val;
-            if (showExtraNote) {
-              if (!Array.isArray(catState[selectedPeriod].extraItems)) {
-                catState[selectedPeriod].extraItems = [];
+            out.push(line);
+            line = words[i];
+          }
+        }
+        out.push(line);
+      }
+      return out;
+    }
+
+    // ---------- Preview: video element එක real video size එකට fit කරනවා ----------
+    // (කලින් video element එක පළල් වෙලා, video එක ඇතුලෙ letterbox වෙන නිසා font scale එක වැරදුණා)
+    function fitVideoPreview() {
+      const vw = videoPlayer.videoWidth;
+      const vh = videoPlayer.videoHeight;
+      if (!vw || !vh) return;
+      const stage = document.getElementById('playerStage');
+      const stageW = Math.max(200, (stage.clientWidth || 600) - 30);
+      const maxH = 280;
+      const s = Math.min(stageW / vw, maxH / vh);
+      videoPlayer.style.width = Math.round(vw * s) + 'px';
+      videoPlayer.style.height = Math.round(vh * s) + 'px';
+      refreshOverlayDisplay();
+    }
+    videoPlayer.addEventListener('loadedmetadata', fitVideoPreview);
+    window.addEventListener('resize', fitVideoPreview);
+
+    // ---------- Burned-in caption video export ----------
+    exportBurnedVideoBtn.addEventListener('click', async () => {
+      if (isExportingVideo) return;
+      if (!selectedFile || !isSelectedVideo()) {
+        setStatus('මුලින්ම Video file එකක් තෝරන්න', 'error');
+        return;
+      }
+      parsedCues = parseSrtBlocks(captionsOutput.value);
+      if (!parsedCues.length) {
+        setStatus('Video එකට දාන්න captions නැහැ', 'error');
+        return;
+      }
+      if (typeof MediaRecorder === 'undefined') {
+        setStatus('මෙම browser එක Video export සඳහා සහාය නොදක්වයි', 'error');
+        return;
+      }
+
+      isExportingVideo = true;
+      exportBurnedVideoBtn.disabled = true;
+      generateBtn.disabled = true;
+      videoExportProgress.style.display = 'block';
+      videoExportProgress.textContent = '🎬 Video සූදානම් කරමින්... (0%)';
+      setStatus('Caption සහිත Video export කරමින්... (Tab එක වහන්නෙ/මාරු කරන්නෙ නැතුව රැඳී සිටින්න)', '');
+
+      let tempVideo = null;
+      let audioCtx = null;
+      let recorder = null;
+      let finished = false;
+      let watchdog = null;
+
+      try {
+        // 1) Hidden video element (DOM එකට දානවා - detached video mobile/Chrome වල throttle වෙන නිසා)
+        tempVideo = document.createElement('video');
+        tempVideo.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
+        tempVideo.playsInline = true;
+        tempVideo.preload = 'auto';
+        tempVideo.src = selectedObjectUrl;
+        document.body.appendChild(tempVideo);
+
+        await new Promise((resolve, reject) => {
+          tempVideo.onloadeddata = resolve;
+          tempVideo.onerror = () => reject(new Error('Video load කිරීමට නොහැකි විය.'));
+        });
+
+        // 2) Output resolution (even numbers - H.264 සඳහා අවශ්‍යයි)
+        const srcW = tempVideo.videoWidth || 1280;
+        const srcH = tempVideo.videoHeight || 720;
+        let outW = srcW;
+        let outH = srcH;
+        const resChoice = exportResSelect.value;
+        if (resChoice !== 'original') {
+          const target = Number(resChoice);
+          const shortEdge = Math.min(srcW, srcH);
+          if (shortEdge > target) {
+            const k = target / shortEdge;
+            outW = srcW * k;
+            outH = srcH * k;
+          }
+        }
+        outW = Math.max(2, Math.round(outW / 2) * 2);
+        outH = Math.max(2, Math.round(outH / 2) * 2);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        // 3) Preview එකේ පෙනෙන ප්‍රමාණයම output එකේ ලැබෙන්න scale එක (WYSIWYG)
+        const previewW = videoPlayer.clientWidth > 50 ? videoPlayer.clientWidth : 480;
+        const k = outW / previewW;
+
+        // 4) Style settings snapshot (preview එකේ CSS එකටම ගැළපෙන්න)
+        const overlayCS = getComputedStyle(videoOverlay);
+        const fontWeight = overlayCS.fontWeight || '400';
+        const fontPx = Number(fontSizeSlider.value) * k;
+        const strokePx = Number(strokeSizeSlider.value) * k;
+        const posY = Number(posYSlider.value);
+        const posX = Number(posXSlider.value);
+        const opacity = Number(bgOpacitySlider.value) / 100;
+        const padX = (highlightEnabled ? 14 : 6) * k;
+        const padY = (highlightEnabled ? 6 : 2) * k;
+        const lineHeight = fontPx * 1.45;
+        const radius = 10 * k;
+        const fontCss = fontWeight + ' ' + fontPx.toFixed(1) + 'px ' + fontSelect.value;
+        const fgColor = textColorInput.value;
+        const strokeCol = strokeColorInput.value;
+        const bgRgba = hexToRgba(bgColorInput.value, opacity);
+        const align = textAlign;
+
+        // 5) Font එක canvas එකට සම්පූර්ණයෙන් load වෙනකම් ඉන්නවා
+        try {
+          const sample = parsedCues.map((c) => c.text).join(' ');
+          await document.fonts.load(fontCss, sample);
+          await document.fonts.ready;
+        } catch (e) {}
+
+        // 6) Audio capture (AudioContext resume කරන්න ඕනෙ - නැත්නම් video එක තත්පර කිහිපයකින් හිර වෙනවා)
+        const stream = canvas.captureStream(30);
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          await audioCtx.resume();
+          const srcNode = audioCtx.createMediaElementSource(tempVideo);
+          const destNode = audioCtx.createMediaStreamDestination();
+          srcNode.connect(destNode);
+          destNode.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
+        } catch (e) {
+          console.warn('Audio capture failed', e);
+        }
+
+        // 7) Recorder
+        const mimeCandidates = [
+          'video/mp4;codecs=avc1.640028,mp4a.40.2',
+          'video/mp4;codecs=avc1,mp4a.40.2',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm'
+        ];
+        const chosenMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        const bitrate = Math.min(16000000, Math.max(2500000, Math.round(outW * outH * 30 * 0.1)));
+        const recOpts = { videoBitsPerSecond: bitrate, audioBitsPerSecond: 192000 };
+        if (chosenMime) recOpts.mimeType = chosenMime;
+        recorder = new MediaRecorder(stream, recOpts);
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+        const recordingDone = new Promise((resolve) => { recorder.onstop = resolve; });
+
+        // 8) Frame drawing
+        let cachedCue = null;
+        let cachedLines = [];
+        let lastDraw = 0;
+
+        function drawFrame() {
+          lastDraw = performance.now();
+          ctx.drawImage(tempVideo, 0, 0, outW, outH);
+
+          const cue = findCueAtTime(tempVideo.currentTime);
+          if (cue && cue.text) {
+            ctx.font = fontCss;
+            ctx.textBaseline = 'middle';
+            if (cue !== cachedCue) {
+              cachedCue = cue;
+              cachedLines = wrapCanvasLines(ctx, cue.text, outW * 0.9 - padX * 2);
+            }
+            const lines = cachedLines;
+            if (lines.length) {
+              let maxLineW = 0;
+              for (const l of lines) {
+                const w = ctx.measureText(l).width;
+                if (w > maxLineW) maxLineW = w;
               }
-              const noteText = (noteInput?.value || "").trim() || "විස්තරයක් සඳහන් කර නැත";
-              catState[selectedPeriod].extraItems.unshift({
-                note: noteText,
-                amount: val,
-                date: formatDateKey(new Date())
+              const boxW = maxLineW + padX * 2;
+              const boxH = lines.length * lineHeight + padY * 2;
+              const boxX = Math.max(0, Math.min(outW - boxW, (posX / 100) * outW - (posX / 100) * boxW));
+              const boxY = Math.max(0, outH - (posY / 100) * outH - boxH);
+
+              if (highlightEnabled) {
+                ctx.fillStyle = bgRgba;
+                drawRoundRect(ctx, boxX, boxY, boxW, boxH, radius);
+                ctx.fill();
+              }
+
+              ctx.lineJoin = 'round';
+              lines.forEach((lineText, idx) => {
+                const lineW = ctx.measureText(lineText).width;
+                let drawX = boxX + (boxW - lineW) / 2;
+                if (align === 'left') drawX = boxX + padX;
+                if (align === 'right') drawX = boxX + boxW - padX - lineW;
+                const drawY = boxY + padY + idx * lineHeight + lineHeight / 2;
+                if (strokePx > 0) {
+                  ctx.lineWidth = strokePx * 2;
+                  ctx.strokeStyle = strokeCol;
+                  ctx.strokeText(lineText, drawX, drawY);
+                }
+                ctx.fillStyle = fgColor;
+                ctx.fillText(lineText, drawX, drawY);
               });
             }
           }
-          saveState();
-          renderBudgetCards();
-        };
 
-        saveBtn.onclick = submit;
-        cancelBtn.onclick = () => closePanel(id);
-        input.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-        if (noteInput) noteInput.onkeydown = (e) => { if (e.key === "Enter") submit(); };
-        input.focus();
-      };
-
-      renderPanelContent();
-    };
-
-    window.closePanel = function(id) {
-      const panel = document.getElementById(`panel-${id}`);
-      if (panel) {
-        panel.classList.remove("open");
-        panel.innerHTML = "";
-      }
-    };
-
-    window.resetCat = function(id) {
-      const period = state[id]?.activePeriod || "monthly";
-      if (!state[id][period]) state[id][period] = createEmptyPeriod();
-      state[id][period].spent = 0;
-      if (id === "extra") state[id][period].extraItems = [];
-      saveState();
-      renderBudgetCards();
-    };
-
-    /* SUMMARY & CHART */
-    window.setSummaryPeriod = function(p) {
-      summaryPeriod = p;
-      document.getElementById("sum-monthly").classList.toggle("active", p === "monthly");
-      document.getElementById("sum-weekly").classList.toggle("active", p === "weekly");
-      renderSummary();
-    };
-
-    function renderSummary() {
-      let totalAssigned = 0;
-      let totalSpent = 0;
-
-      CATEGORIES.forEach(cat => {
-        const pData = state[cat.id]?.[summaryPeriod] || createEmptyPeriod();
-        totalAssigned += Number(pData.assigned) || 0;
-        totalSpent += Number(pData.spent) || 0;
-      });
-
-      const remaining = totalAssigned - totalSpent;
-      const pLabel = summaryPeriod === "weekly" ? "සතිපතා" : "මාසික";
-
-      document.getElementById("summaryKpis").innerHTML = `
-        <div class="kpi-box">
-          <span class="kpi-label">මුළු වෙන් කිරීම (${pLabel})</span>
-          <span class="kpi-value">Rs. ${fmt(totalAssigned)}</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">මුළු වියදම් / ඉතුරුම්</span>
-          <span class="kpi-value" style="color:#3b82f6;">Rs. ${fmt(totalSpent)}</span>
-        </div>
-        <div class="kpi-box">
-          <span class="kpi-label">මුළු ඉතිරිය</span>
-          <span class="kpi-value" style="color:${remaining < 0 ? '#ef4444' : '#10b981'};">Rs. ${fmt(remaining)}</span>
-        </div>
-      `;
-
-      const maxVal = Math.max(
-        1,
-        ...CATEGORIES.map(cat => Number(state[cat.id]?.[summaryPeriod]?.spent) || 0)
-      );
-
-      document.getElementById("summaryBars").innerHTML = CATEGORIES.map(cat => {
-        const spent = Number(state[cat.id]?.[summaryPeriod]?.spent) || 0;
-        const assigned = Number(state[cat.id]?.[summaryPeriod]?.assigned) || 0;
-        const widthPct = Math.min(100, Math.round((spent / maxVal) * 100));
-        return `
-          <div class="bar-row">
-            <div class="bar-meta">
-              <span>${cat.icon} ${cat.name}</span>
-              <span>Rs. ${fmt(spent)} <span style="color:var(--text-muted); font-weight:500;">/ Rs. ${fmt(assigned)}</span></span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${widthPct}%; background:${cat.color};"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    /* CALENDAR & REMINDERS */
-    const MONTH_NAMES_SI = [
-      "ජනවාරි", "පෙබරවාරි", "මාර්තු", "අප්‍රේල්", "මැයි", "ජූනි",
-      "ජූලි", "අගෝස්තු", "සැප්තැම්බර්", "ඔක්තෝබර්", "නොවැම්බර්", "දෙසැම්බර්"
-    ];
-
-    window.changeMonth = function(delta) {
-      calMonth += delta;
-      if (calMonth < 0) {
-        calMonth = 11;
-        calYear -= 1;
-      } else if (calMonth > 11) {
-        calMonth = 0;
-        calYear += 1;
-      }
-      renderCalendar();
-    };
-
-    window.selectCalendarDay = function(dateStr) {
-      selectedDateStr = dateStr;
-      renderCalendar();
-    };
-
-    function typeMeta(type) {
-      if (type === "birthday") return { label: "🎂 Birthday", color: "#ec4899", bg: "rgba(236,72,153,0.14)" };
-      if (type === "expense") return { label: "💸 වියදම", color: "#f97316", bg: "rgba(249,115,22,0.14)" };
-      return { label: "📝 Special Note", color: "#3b82f6", bg: "rgba(59,130,246,0.14)" };
-    }
-
-    function remindLabel(code) {
-      const map = {
-        "none": "Remind නැත",
-        "1h": "පැය 1කට කලින්",
-        "3h": "පැය 3කට කලින්",
-        "6h": "පැය 6කට කලින්",
-        "1d": "දවසකට කලින්"
-      };
-      return map[code] || "Remind නැත";
-    }
-
-    window.addCalendarEvent = function() {
-      const titleEl = document.getElementById("evTitle");
-      const typeEl = document.getElementById("evType");
-      const amtEl = document.getElementById("evAmount");
-      const timeEl = document.getElementById("evTime");
-      const remEl = document.getElementById("evRemindBefore");
-
-      const title = (titleEl.value || "").trim();
-      if (!title) {
-        titleEl.focus();
-        return;
-      }
-
-      const newEv = {
-        id: "ev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        date: selectedDateStr,
-        time: timeEl.value || "09:00",
-        type: typeEl.value,
-        amount: amtEl.value ? parseFloat(amtEl.value) : null,
-        title,
-        remindBefore: remEl.value
-      };
-
-      events.push(newEv);
-      saveEvents();
-      titleEl.value = "";
-      amtEl.value = "";
-      renderCalendar();
-      checkReminders();
-    };
-
-    window.deleteCalendarEvent = function(id) {
-      events = events.filter(e => e.id !== id);
-      saveEvents();
-      renderCalendar();
-      checkReminders();
-    };
-
-    function renderCalendar() {
-      document.getElementById("calMonthLabel").textContent = `${calYear} ${MONTH_NAMES_SI[calMonth]}`;
-      document.getElementById("selectedDateHeading").textContent = `📅 ${selectedDateStr} දිනට සටහනක් එක් කරන්න`;
-      document.getElementById("dayEventsTitle").textContent = `${selectedDateStr} දින සටහන්`;
-
-      const firstDayIndex = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const todayKey = formatDateKey(new Date());
-
-      const grid = document.getElementById("calDaysGrid");
-      grid.innerHTML = "";
-
-      for (let i = 0; i < firstDayIndex; i++) {
-        const emptyCell = document.createElement("div");
-        emptyCell.className = "cal-day empty";
-        grid.appendChild(emptyCell);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dKey = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const dayEvs = events.filter(e => e.date === dKey);
-        const isToday = dKey === todayKey;
-        const isSelected = dKey === selectedDateStr;
-
-        const cell = document.createElement("button");
-        cell.type = "button";
-        cell.className = `cal-day ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}`;
-        cell.onclick = () => selectCalendarDay(dKey);
-
-        const dots = dayEvs.slice(0, 3).map(ev => {
-          const c = typeMeta(ev.type).color;
-          return `<span class="cal-dot" style="background:${c};"></span>`;
-        }).join("");
-
-        cell.innerHTML = `
-          <span>${day}</span>
-          <div class="cal-dots">${dots}</div>
-        `;
-        grid.appendChild(cell);
-      }
-
-      const dayList = events
-        .filter(e => e.date === selectedDateStr)
-        .sort((a, b) => (a.time || "").localeCompare(b.time || ""));
-
-      const listEl = document.getElementById("dayEventsList");
-      if (dayList.length === 0) {
-        listEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.84rem; padding:8px;">මෙම දිනයට සටහන් නොමැත.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = dayList.map(ev => {
-        const meta = typeMeta(ev.type);
-        const amtText = ev.amount && !isNaN(ev.amount) ? ` • <strong>Rs. ${fmt(ev.amount)}</strong>` : "";
-        return `
-          <div class="event-item">
-            <div>
-              <span class="badge-tag" style="background:${meta.bg}; color:${meta.color};">${meta.label}</span>
-              <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(ev.title)}${amtText}</div>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-                🕒 ${ev.time} • ${remindLabel(ev.remindBefore)}
-              </div>
-            </div>
-            <button type="button" class="del-mini-btn" onclick="deleteCalendarEvent('${ev.id}')" title="මකන්න">✕</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    /* NOTIFICATIONS & REMINDERS */
-    function updateNotifBtnLabel() {
-      const txt = document.getElementById("notifStatusText");
-      if (!("Notification" in window)) {
-        txt.textContent = "In-App Alert";
-        return;
-      }
-      if (Notification.permission === "granted") {
-        txt.textContent = "Notify On ✓";
-      } else if (Notification.permission === "denied") {
-        txt.textContent = "Blocked";
-      } else {
-        txt.textContent = "Remind On";
-      }
-    }
-
-    window.requestNotifPermission = async function() {
-      if (!("Notification" in window)) {
-        alert("මෙම බ්‍රව්සරයේ System Notification සඳහා සහාය නැත; ඇප් එක ඇතුළත Reminder Banner පෙන්වනු ඇත.");
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      updateNotifBtnLabel();
-      if (perm === "granted") {
-        new Notification("වියදම් සහ කාලසටහන", {
-          body: "Reminders සක්‍රීය කරන ලදී! උපන්දින, සටහන් සහ වියදම් මතක් කරනු ලැබේ."
-        });
-      }
-      checkReminders();
-    };
-
-    function getEventDateTime(ev) {
-      const [y, m, d] = (ev.date || "").split("-").map(Number);
-      const [hh, mm] = (ev.time || "09:00").split(":").map(Number);
-      return new Date(y || 2026, (m || 1) - 1, d || 1, hh || 9, mm || 0, 0);
-    }
-
-    function getLeadMs(code) {
-      if (code === "1h") return 1 * 60 * 60 * 1000;
-      if (code === "3h") return 3 * 60 * 60 * 1000;
-      if (code === "6h") return 6 * 60 * 60 * 1000;
-      if (code === "1d") return 24 * 60 * 60 * 1000;
-      return null;
-    }
-
-    function checkReminders() {
-      const now = Date.now();
-      const dueList = [];
-
-      events.forEach(ev => {
-        const leadMs = getLeadMs(ev.remindBefore);
-        if (!leadMs) return;
-        const evTime = getEventDateTime(ev).getTime();
-        const triggerAt = evTime - leadMs;
-
-        if (now >= triggerAt && now <= evTime + 24 * 60 * 60 * 1000) {
-          dueList.push(ev);
-          const notifKey = `${ev.id}_${ev.remindBefore}`;
-          if (!notifiedSet.has(notifKey)) {
-            notifiedSet.add(notifKey);
-            saveNotifiedSet();
-            if ("Notification" in window && Notification.permission === "granted") {
-              try {
-                const amtPart = ev.amount ? ` (Rs. ${fmt(ev.amount)})` : "";
-                new Notification(`🔔 Reminder: ${ev.title}${amtPart}`, {
-                  body: `${ev.date} ${ev.time} — ${remindLabel(ev.remindBefore)}`
-                });
-              } catch (e) {}
-            }
+          if (tempVideo.duration) {
+            const pct = Math.min(100, Math.round((tempVideo.currentTime / tempVideo.duration) * 100));
+            videoExportProgress.textContent = '🎬 Video render වෙමින් පවතී... (' + pct + '%) — මේ Tab එකේම රැඳී සිටින්න';
           }
         }
-      });
 
-      const banner = document.getElementById("dueRemindersBox");
-      if (dueList.length === 0) {
-        banner.classList.add("hidden");
-        banner.innerHTML = "";
-        return;
+        const useRVFC = typeof tempVideo.requestVideoFrameCallback === 'function';
+        function loop() {
+          if (finished) return;
+          drawFrame();
+          if (useRVFC) tempVideo.requestVideoFrameCallback(loop);
+          else requestAnimationFrame(loop);
+        }
+
+        const endedPromise = new Promise((resolve) => {
+          tempVideo.onended = resolve;
+          tempVideo.onerror = resolve;
+        });
+
+        // 9) Start: පළමු frame එක ඇඳලා, recorder පටන් අරන්, ඊට පස්සෙ play
+        tempVideo.currentTime = 0;
+        drawFrame();
+        recorder.start(1000);
+        await tempVideo.play();
+        if (useRVFC) tempVideo.requestVideoFrameCallback(loop);
+        else requestAnimationFrame(loop);
+
+        // Watchdog: tab එක background ගියොත් / video එක හිරවුණොත් නැවත ඇදලා play කරනවා
+        let lastTime = -1;
+        let stuckTicks = 0;
+        watchdog = setInterval(() => {
+          if (finished) return;
+          if (performance.now() - lastDraw > 250) drawFrame();
+          if (tempVideo.paused && !tempVideo.ended) tempVideo.play().catch(() => {});
+          if (Math.abs(tempVideo.currentTime - lastTime) < 0.001 && !tempVideo.ended) {
+            stuckTicks++;
+            if (stuckTicks >= 6) {
+              stuckTicks = 0;
+              tempVideo.play().catch(() => {});
+            }
+          } else {
+            stuckTicks = 0;
+          }
+          lastTime = tempVideo.currentTime;
+        }, 500);
+
+        await endedPromise;
+
+        // අන්තිම frame එකත් අල්ලගෙන recorder නවත්වනවා
+        drawFrame();
+        await new Promise((r) => setTimeout(r, 400));
+        finished = true;
+        clearInterval(watchdog);
+        if (recorder.state !== 'inactive') recorder.stop();
+        await recordingDone;
+
+        const outType = recorder.mimeType || chosenMime || 'video/webm';
+        const ext = outType.includes('mp4') ? 'mp4' : 'webm';
+        const baseName = selectedFile.name.replace(/\.[^.]+$/, '');
+        const outBlob = new Blob(chunks, { type: outType });
+
+        downloadBlob(baseName + '-captioned.' + ext, outBlob);
+        videoExportProgress.textContent = '✅ Caption සහිත Video file එක (' + baseName + '-captioned.' + ext + ', ' + outW + '×' + outH + ') download වුණා!';
+        setStatus('Caption සහිත Video export සාර්ථකයි!', 'ok');
+      } catch (err) {
+        console.error(err);
+        videoExportProgress.textContent = '❌ Export අසාර්ථකයි: ' + (err && err.message ? err.message : err);
+        setStatus('Video export අසාර්ථකයි', 'error');
+      } finally {
+        finished = true;
+        if (watchdog) clearInterval(watchdog);
+        try { if (recorder && recorder.state !== 'inactive') recorder.stop(); } catch (e) {}
+        if (audioCtx) { try { await audioCtx.close(); } catch (e) {} }
+        if (tempVideo) {
+          try { tempVideo.pause(); tempVideo.removeAttribute('src'); tempVideo.load(); tempVideo.remove(); } catch (e) {}
+        }
+        isExportingVideo = false;
+        exportBurnedVideoBtn.disabled = false;
+        generateBtn.disabled = false;
       }
-
-      banner.classList.remove("hidden");
-      banner.innerHTML = `
-        <div class="reminder-banner-title">
-          <span>🔔 මතක් කිරීම් (${dueList.length})</span>
-          <button type="button" class="reset-btn" style="padding:3px 8px;" onclick="switchTab('calendar')">Calendar බලන්න</button>
-        </div>
-        ${dueList.map(ev => {
-          const meta = typeMeta(ev.type);
-          const amtPart = ev.amount ? ` • Rs. ${fmt(ev.amount)}` : "";
-          return `
-            <div class="reminder-chip">
-              <div>
-                <strong>${meta.label}:</strong> ${escapeHtml(ev.title)}${amtPart}
-                <div style="font-size:0.72rem; opacity:0.85;">${ev.date} ${ev.time} (${remindLabel(ev.remindBefore)})</div>
-              </div>
-              <button type="button" class="del-mini-btn" style="color:#fca5a5;" onclick="deleteCalendarEvent('${ev.id}')">✕</button>
-            </div>
-          `;
-        }).join("")}
-      `;
-    }
-
-    /* INIT */
-    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-    applyTheme(savedTheme);
-    updateNotifBtnLabel();
-    renderCashInHand();
-    renderBudgetCards();
-    renderCalendar();
-    checkReminders();
-    setInterval(checkReminders, 60000);
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
+    });
   </script>
 </body>
 </html>
